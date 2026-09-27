@@ -1,0 +1,147 @@
+# Habit App: Project Plan
+
+A habit app with small-group accountability: you and a few friends do a challenge together, and everyone sees who checked in today.
+
+**Goal:** learn backend and system design by building a real app, launched on the App Store and Google Play.
+**Stack:** Ktor server + Compose Multiplatform (Android + iOS), with shared DTOs in `core/`.
+
+## How we work
+
+- **Vertical slices:** each milestone goes backend endpoint → tests → app screen → working on both phones.
+- **The backend stays one step ahead:** build and test the endpoint first, then the screen.
+- **`core/` holds only what both sides need:** DTOs, validation rules and API route constants. Database tables stay in `server/`; UI and ViewModels stay in `app/shared/`.
+- **Old app versions stay alive:** apps in the store update slowly, so the server must keep supporting older app versions when a shared DTO changes.
+
+## Modules
+
+| Module | Purpose |
+|---|---|
+| `server/` | Ktor backend |
+| `core/` | Shared by the app and the server (Android, iOS, JVM) |
+| `app/shared/` | CMP UI: screens and ViewModels |
+| `app/androidApp/` | Android entry point |
+| `app/iosApp/` | iOS entry point (Xcode) |
+
+## Decisions (v1)
+
+**Product**
+- **Languages:** English + Arabic, with full RTL support from the start
+- **Login:** email + password. Google and Apple login come later (if Google is added, Sign in with Apple is required too)
+- **Habits:** daily only. Weekday schedules and fixed-length challenges come later
+- **Design:** made in Claude Design from [`docs/DESIGN_BRIEF.md`](docs/DESIGN_BRIEF.md), then built in Compose
+
+**Tech**
+
+| Area | Server | App |
+|---|---|---|
+| Architecture | Routes → Service → Repository | MVI + Clean Architecture |
+| Dependency injection | Koin | Koin |
+| Database | PostgreSQL + Exposed + Flyway | Local cache later: Room KMP |
+| Networking | — | Ktor client, with DTOs from `core` |
+| Navigation | — | Compose Navigation (multiplatform) |
+| Storage | — | DataStore; auth token in Keychain (iOS) and encrypted storage (Android) |
+| Auth | JWT + argon2 password hashing | — |
+| Logging | Logback | Kermit |
+| Tests | Ktor test host + Testcontainers | kotlin.test + fakes |
+| CI | GitHub Actions: build + test on every push | same |
+
+**API conventions**
+- All routes under `/api/v1` (except `/health`)
+- IDs are UUIDs
+- Times are UTC, in ISO-8601 format
+- One error format everywhere: `{ "code": "HABIT_NOT_FOUND", "message": "..." }`
+- The server sends error **codes**; the app shows the translated message (English or Arabic)
+
+---
+
+## D0: Design (alongside M0)
+
+- [x] Write the design brief: [`docs/DESIGN_BRIEF.md`](docs/DESIGN_BRIEF.md)
+- [ ] User flows
+- [ ] Wireframes for the v1 screens
+- [ ] Design system: colors (light + dark), fonts (English + Arabic), spacing, components
+- [ ] Final screens in English and Arabic (RTL)
+- [ ] Turn the design system into `AppTheme` in `app/shared`
+
+## M0: Setup
+
+- [x] Move the project to `~/IdeaProjects/habit-app` and start git
+- [x] Rename the package to `os.abuyahya.habit`
+- [x] Remove the unused `jvmMain` and `jvmTest` folders from `app/shared`
+- [x] Add kotlinx.serialization (server + `core`) and `ContentNegotiation`
+- [x] `GET /health` with a shared `HealthResponse` DTO, plus a test
+- [ ] Install Docker and run PostgreSQL locally (`docker-compose.yml`)
+- [ ] Connect the server to PostgreSQL (Exposed + Flyway migrations)
+- [ ] Load config from `application.yaml` and environment variables, not hard-coded values
+- [ ] First commit
+
+## M1: Auth
+
+- [ ] `users` table
+- [ ] `POST /auth/register`: validation, password hashing (bcrypt or argon2)
+- [ ] `POST /auth/login`: returns a JWT
+- [ ] Protected routes with the Ktor `Authentication` plugin
+- [ ] Error format for the whole API (`StatusPages`)
+- [ ] Tests: register, login, wrong password, duplicate email
+- [ ] App: Ktor client, sign-up and login screens, secure token storage
+- [ ] App: stay logged in after restart
+
+## M2: Habits
+
+- [ ] `habits` table
+- [ ] `GET/POST/PUT/DELETE /habits`: only the owner can see or change a habit
+- [ ] Routes → Service → Repository layers
+- [ ] Tests, including "user A cannot see user B's habit"
+- [ ] App: "My habits" screen, plus create and edit screens
+
+## M3: Check-ins and streaks
+
+- [ ] `checkins` table, with one check-in per habit per day enforced by the database
+- [ ] `POST /habits/{id}/checkins`
+- [ ] Streak logic: current and best streak
+- [ ] Time zones: decide what "today" means for each user
+- [ ] Tests for streak edge cases: a missed day, a time zone change, midnight
+- [ ] App: check-in button and streak display
+
+## M4: Groups
+
+- [ ] `groups` and `group_members` tables
+- [ ] `POST /groups`, and `POST /groups/join` with an invite code
+- [ ] `GET /groups/{id}/today`: who checked in today
+- [ ] Permissions: only members can see a group
+- [ ] Pagination for group history
+- [ ] App: group screen, invite and join flows
+
+## M5: Reminders
+
+- [ ] Firebase Cloud Messaging (Android) and APNs (iOS), with device tokens saved on the server
+- [ ] Background job: daily reminder at each user's local time
+- [ ] Push when a friend checks in (optional)
+- [ ] App: notification permission, and reminder time in settings
+
+## M6: Deploy and beta
+
+- [ ] Dockerfile for the server
+- [ ] Deploy to a small host (Railway, Fly.io or Hetzner) with a managed PostgreSQL database
+- [ ] HTTPS, and production config via environment variables
+- [ ] Logging and basic metrics
+- [ ] iOS: TestFlight. Android: internal testing track
+- [ ] 5–10 friends use it for 2 weeks, then fix what they find
+
+## M7: Launch
+
+- [ ] `DELETE /me` and a delete-account screen (Apple requires this)
+- [ ] Privacy policy page
+- [ ] If there is Google login, also Sign in with Apple
+- [ ] App icon, screenshots, store descriptions
+- [ ] Submit to the App Store and Google Play
+
+---
+
+## Later (v2 ideas)
+
+- Home-screen widgets: Glance on Android, SwiftUI + WidgetKit on iOS
+- Photo proof check-ins (image upload, storage, CDN)
+- Caching with Redis, and rate limiting
+- API versioning
+- Offline check-ins with sync
