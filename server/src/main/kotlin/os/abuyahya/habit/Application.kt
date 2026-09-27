@@ -1,16 +1,15 @@
 package os.abuyahya.habit
 
 import io.ktor.server.application.*
-import io.ktor.server.engine.*
 import io.ktor.server.netty.*
+import os.abuyahya.habit.database.configureDatabase
 
-fun main() {
-    val port = System.getenv("PORT")?.toIntOrNull() ?: 8080
-    embeddedServer(Netty, port = port, host = "0.0.0.0", module = Application::module)
-        .start(wait = true)
+fun main(args: Array<String>) {
+    EngineMain.main(args)
 }
 
 fun Application.module() {
+    val database = configureDatabase()
     configureSerialization()
-    configureRouting()
+    configureRouting(database)
 }

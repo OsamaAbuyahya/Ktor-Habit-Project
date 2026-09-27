@@ -70,10 +70,12 @@ A habit app with small-group accountability: you and a few friends do a challeng
 - [x] Remove the unused `jvmMain` and `jvmTest` folders from `app/shared`
 - [x] Add kotlinx.serialization (server + `core`) and `ContentNegotiation`
 - [x] `GET /health` with a shared `HealthResponse` DTO, plus a test
-- [ ] Install Docker and run PostgreSQL locally (`docker-compose.yml`)
-- [ ] Connect the server to PostgreSQL (Exposed + Flyway migrations)
-- [ ] Load config from `application.yaml` and environment variables, not hard-coded values
-- [ ] First commit
+- [x] Install Docker (OrbStack) and run PostgreSQL locally (`docker-compose.yml`)
+- [x] Connect the server to PostgreSQL (HikariCP + Exposed + Flyway migrations)
+- [x] `/health` checks the database and answers `DOWN` (503) quickly when it is unreachable
+- [x] Server tests run against a real PostgreSQL with Testcontainers
+- [x] Load config from `application.yaml`, with environment variables overriding local defaults
+- [x] First commit
 
 ## M1: Auth
 
