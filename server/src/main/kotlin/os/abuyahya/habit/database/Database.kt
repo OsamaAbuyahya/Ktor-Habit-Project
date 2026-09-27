@@ -7,7 +7,9 @@ import io.ktor.server.config.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.flywaydb.core.Flyway
+import org.jetbrains.exposed.v1.core.DatabaseConfig as ExposedConfig
 import org.jetbrains.exposed.v1.jdbc.Database
+import org.jetbrains.exposed.v1.jdbc.JdbcTransaction
 import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 
 data class DatabaseConfig(
@@ -51,15 +53,17 @@ fun Application.configureDatabase(): Database {
 
     monitor.subscribe(ApplicationStopped) { dataSource.close() }
 
-    return Database.connect(dataSource)
+    return Database.connect(
+        datasource = dataSource,
+        // Exposed retries failed transactions 3 times by default. We want errors (like a duplicate email) right away.
+        databaseConfig = ExposedConfig { defaultMaxAttempts = 1 },
+    )
+}
+
+/** Runs [block] in a database transaction, off the request thread (JDBC calls block). */
+suspend fun <T> Database.query(block: JdbcTransaction.() -> T): T = withContext(Dispatchers.IO) {
+    transaction(this@query) { block() }
 }
 
 /** Returns true if the database answers a simple query. */
-suspend fun Database.isHealthy(): Boolean = withContext(Dispatchers.IO) {
-    runCatching {
-        transaction(this@isHealthy) {
-            maxAttempts = 1 // no retries: a health check must answer quickly
-            exec("SELECT 1") { }
-        }
-    }.isSuccess
-}
+suspend fun Database.isHealthy(): Boolean = runCatching { query { exec("SELECT 1") { } } }.isSuccess

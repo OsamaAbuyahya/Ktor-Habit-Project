@@ -1,0 +1,38 @@
+package os.abuyahya.habit
+
+import io.ktor.client.*
+import io.ktor.client.plugins.contentnegotiation.*
+import io.ktor.serialization.kotlinx.json.*
+import io.ktor.server.config.*
+import io.ktor.server.testing.*
+import org.testcontainers.postgresql.PostgreSQLContainer
+import java.util.UUID
+
+/** One PostgreSQL container shared by all tests, started on first use. */
+private val postgres by lazy {
+    PostgreSQLContainer("postgres:18-alpine").apply { start() }
+}
+
+private fun testConfig() = MapApplicationConfig(
+    "database.url" to postgres.jdbcUrl,
+    "database.user" to postgres.username,
+    "database.password" to postgres.password,
+    "database.maxPoolSize" to "2",
+    "jwt.secret" to "test-secret",
+    "jwt.issuer" to "habit-app",
+    "jwt.audience" to "habit-app-users",
+    "jwt.expiresInDays" to "30",
+)
+
+/** Starts the real application against the test database, with a JSON client. */
+fun testApp(block: suspend ApplicationTestBuilder.(client: HttpClient) -> Unit) = testApplication {
+    environment { config = testConfig() }
+    application { module() }
+    val client = createClient {
+        install(ContentNegotiation) { json() }
+    }
+    block(client)
+}
+
+/** Tests share one database, so each test uses its own email to stay independent. */
+fun uniqueEmail() = "user-${UUID.randomUUID()}@example.com"

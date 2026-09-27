@@ -20,6 +20,11 @@ dependencies {
     implementation(libs.ktor.serverConfigYaml)
     implementation(libs.exposed.core)
     implementation(libs.exposed.jdbc)
+    implementation(libs.exposed.javaTime)
+    implementation(libs.ktor.serverAuth)
+    implementation(libs.ktor.serverAuthJwt)
+    implementation(libs.ktor.serverStatusPages)
+    implementation(libs.password4j)
     implementation(libs.flyway.core)
     implementation(libs.flyway.postgresql)
     implementation(libs.hikari)
@@ -27,4 +32,5 @@ dependencies {
     testImplementation(libs.ktor.serverTestHost)
     testImplementation(libs.kotlin.testJunit)
     testImplementation(libs.testcontainers.postgresql)
+    testImplementation(libs.ktor.clientContentNegotiation)
 }

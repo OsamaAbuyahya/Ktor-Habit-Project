@@ -35,7 +35,7 @@ A habit app with small-group accountability: you and a few friends do a challeng
 | Area | Server | App |
 |---|---|---|
 | Architecture | Routes → Service → Repository | MVI + Clean Architecture |
-| Dependency injection | Koin | Koin |
+| Dependency injection | By hand in `Application.module()` for now; Koin when it grows | Koin |
 | Database | PostgreSQL + Exposed + Flyway | Local cache later: Room KMP |
 | Networking | — | Ktor client, with DTOs from `core` |
 | Navigation | — | Compose Navigation (multiplatform) |
@@ -79,12 +79,13 @@ A habit app with small-group accountability: you and a few friends do a challeng
 
 ## M1: Auth
 
-- [ ] `users` table
-- [ ] `POST /auth/register`: validation, password hashing (bcrypt or argon2)
-- [ ] `POST /auth/login`: returns a JWT
-- [ ] Protected routes with the Ktor `Authentication` plugin
-- [ ] Error format for the whole API (`StatusPages`)
-- [ ] Tests: register, login, wrong password, duplicate email
+- [x] `users` table (`V1__create_users.sql`)
+- [x] Shared DTOs, error codes and sign-up rules in `core`
+- [x] `POST /api/v1/auth/register`: validation, password hashing (argon2id)
+- [x] `POST /api/v1/auth/login`: returns a JWT
+- [x] Protected routes with the Ktor `Authentication` plugin (`GET /api/v1/me`)
+- [x] Error format for the whole API (`StatusPages`)
+- [x] Tests: register, login, wrong password, duplicate email, invalid and missing token
 - [ ] App: Ktor client, sign-up and login screens, secure token storage
 - [ ] App: stay logged in after restart
 
