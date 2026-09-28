@@ -49,6 +49,11 @@ class UserRulesTest {
     }
 
     @Test
+    fun passwordWithoutNumberIsRejected() {
+        assertEquals(listOf(FieldError("password", ErrorCodes.PASSWORD_NEEDS_NUMBER)), validate(password = "longpassword"))
+    }
+
+    @Test
     fun allErrorsAreReportedTogether() {
         assertEquals(3, validate(name = "", email = "x", password = "1").size)
     }

@@ -1,0 +1,48 @@
+package os.abuyahya.habit.ui.components
+
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
+import habit_app.app.shared.generated.resources.*
+import org.jetbrains.compose.resources.DrawableResource
+import org.jetbrains.compose.resources.painterResource
+
+/** Material Symbols Rounded, as vector drawables in composeResources/drawable. */
+enum class HayyaIcon(val resource: DrawableResource, val mirrorsInRtl: Boolean = false) {
+    ArrowBack(Res.drawable.ic_arrow_back, mirrorsInRtl = true),
+    Logout(Res.drawable.ic_logout, mirrorsInRtl = true),
+    Check(Res.drawable.ic_check),
+    Error(Res.drawable.ic_error_fill),
+    Language(Res.drawable.ic_language),
+    Visibility(Res.drawable.ic_visibility),
+    VisibilityOff(Res.drawable.ic_visibility_off),
+    WifiOff(Res.drawable.ic_wifi_off),
+}
+
+
+@Composable
+fun HayyaIconImage(
+    icon: HayyaIcon,
+    contentDescription: String?,
+    modifier: Modifier = Modifier,
+    size: Dp = 24.dp,
+    tint: Color = LocalContentColor.current,
+) {
+    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    Icon(
+        painter = painterResource(icon.resource),
+        contentDescription = contentDescription,
+        tint = tint,
+        modifier = modifier
+            .size(size)
+            .then(if (icon.mirrorsInRtl && rtl) Modifier.graphicsLayer { scaleX = -1f } else Modifier),
+    )
+}

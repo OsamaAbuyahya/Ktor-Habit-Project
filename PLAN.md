@@ -57,11 +57,8 @@ A habit app with small-group accountability: you and a few friends do a challeng
 ## D0: Design (alongside M0)
 
 - [x] Write the design brief: [`docs/DESIGN_BRIEF.md`](docs/DESIGN_BRIEF.md)
-- [ ] User flows
-- [ ] Wireframes for the v1 screens
-- [ ] Design system: colors (light + dark), fonts (English + Arabic), spacing, components
-- [ ] Final screens in English and Arabic (RTL)
-- [ ] Turn the design system into `AppTheme` in `app/shared`
+- [x] User flows, wireframes, design system and prototype in Claude Design (project "Hayya")
+- [x] Turn the design system into `AppTheme` in `app/shared` (v1 is light mode only, as the design decided)
 
 ## M0: Setup
 
@@ -86,8 +83,14 @@ A habit app with small-group accountability: you and a few friends do a challeng
 - [x] Protected routes with the Ktor `Authentication` plugin (`GET /api/v1/me`)
 - [x] Error format for the whole API (`StatusPages`)
 - [x] Tests: register, login, wrong password, duplicate email, invalid and missing token
-- [ ] App: Ktor client, sign-up and login screens, secure token storage
-- [ ] App: stay logged in after restart
+- [x] App: `AppTheme` from the Hayya design (colors, Readex Pro, spacing, shapes), English + Arabic with RTL
+- [x] App: Welcome, sign-up and login screens (MVI + Koin), with loading, offline and error states
+- [x] App: Ktor client using the shared DTOs and error codes from `core`
+- [x] App: token in secure storage (Android Keystore, iOS Keychain)
+- [x] App: stay logged in after restart (checks the token with `/me` in the background; works offline)
+- [x] Shared rule: passwords need a number (design requirement), enforced by app and server
+- [x] App tests: repository (fake server), both ViewModels, password meter; on Android and iOS
+- [ ] Try it on the iOS simulator
 
 ## M2: Habits
 

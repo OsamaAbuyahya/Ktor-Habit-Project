@@ -86,8 +86,8 @@ class AuthTest {
 
     @Test
     fun passwordIsNeverReturned() = testApp { client ->
-        val response = client.register(password = "super-secret-password")
-        assertFalse(response.body<String>().contains("super-secret-password"))
+        val response = client.register(password = "super-secret-password-1")
+        assertFalse(response.body<String>().contains("super-secret-password-1"))
         assertFalse(response.body<String>().contains("argon2"))
     }
 

@@ -38,6 +38,8 @@ object ErrorCodes {
     const val NAME_EMPTY = "NAME_EMPTY"
     const val NAME_TOO_LONG = "NAME_TOO_LONG"
     const val EMAIL_INVALID = "EMAIL_INVALID"
+    const val PASSWORD_EMPTY = "PASSWORD_EMPTY"
     const val PASSWORD_TOO_SHORT = "PASSWORD_TOO_SHORT"
     const val PASSWORD_TOO_LONG = "PASSWORD_TOO_LONG"
+    const val PASSWORD_NEEDS_NUMBER = "PASSWORD_NEEDS_NUMBER"
 }
