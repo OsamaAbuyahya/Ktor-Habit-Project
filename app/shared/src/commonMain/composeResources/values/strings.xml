@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texts from the Hayya prototype. Keep the same keys in values/ (English) and values-ar/ (Arabic). -->
+<resources>
+
+    <!-- General -->
+    <string name="app_name">Hayya</string>
+    <string name="other_language">العربية</string>
+    <string name="back">Back</string>
+    <string name="try_again">Try again</string>
+
+    <!-- Welcome -->
+    <string name="tagline">Daily habits, done together.</string>
+    <string name="welcome_body">Pick a habit, check in each day, and see which friends showed up today.</string>
+    <string name="demo_group">Morning Crew</string>
+    <string name="demo_status">4 of 5 checked in today</string>
+    <string name="sign_up">Sign up</string>
+    <string name="log_in">Log in</string>
+
+    <!-- Sign up -->
+    <string name="sign_up_title">Create your account</string>
+    <string name="sign_up_subtitle">Takes less than a minute.</string>
+    <string name="name">Name</string>
+    <string name="email">Email</string>
+    <string name="password">Password</string>
+    <string name="password_helper">At least 8 characters, including a number</string>
+    <string name="create_account">Create account</string>
+    <string name="creating_account">Creating account…</string>
+    <string name="have_account">Already have an account?</string>
+    <string name="log_in_instead">Log in instead</string>
+    <string name="password_weak">Weak</string>
+    <string name="password_okay">Okay</string>
+    <string name="password_strong">Strong</string>
+    <string name="show_password">Show password</string>
+    <string name="hide_password">Hide password</string>
+
+    <!-- Log in -->
+    <string name="log_in_title">Welcome back</string>
+    <string name="log_in_subtitle">Your friends are checking in.</string>
+    <string name="forgot_password">Forgot password?</string>
+    <string name="logging_in">Logging in…</string>
+    <string name="no_account">New here?</string>
+    <string name="forgot_password_soon">Password reset is coming soon</string>
+
+    <!-- Errors -->
+    <string name="error_name_required">Tell us what to call you.</string>
+    <string name="error_name_too_long">Keep it to 50 characters or less.</string>
+    <string name="error_email_invalid">That email doesn’t look right.</string>
+    <string name="error_email_taken">This email already has an account.</string>
+    <string name="error_password_weak">Too easy to guess. Use 8+ characters with a number.</string>
+    <string name="error_password_wrong">That password doesn’t match. Try again or reset it.</string>
+    <string name="error_password_required">Enter your password.</string>
+    <string name="offline_title">You’re offline</string>
+    <string name="offline_body">Check your connection and try again.</string>
+    <string name="error_generic">Something went wrong. Try again in a moment.</string>
+
+    <!-- Today (placeholder until M2) -->
+    <string name="today">Today</string>
+    <string name="hello">Hi, %1$s</string>
+    <string name="empty_title">No habits yet</string>
+    <string name="empty_body">Start with one small thing you want to do every day.</string>
+    <string name="create_first_habit">Create your first habit</string>
+    <string name="habits_coming_soon">Creating habits is coming in the next update</string>
+    <string name="log_out">Log out</string>
+</resources>

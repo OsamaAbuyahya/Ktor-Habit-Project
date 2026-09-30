@@ -19,19 +19,22 @@ import os.abuyahya.habit.ui.components.HayyaIconImage
 import os.abuyahya.habit.ui.i18n.Language
 import os.abuyahya.habit.ui.preview.HayyaPreview
 import os.abuyahya.habit.ui.preview.PreviewData
-import os.abuyahya.habit.ui.theme.HayyaTheme
+import org.jetbrains.compose.resources.stringResource
+import habit_app.app.shared.generated.resources.Res
+import habit_app.app.shared.generated.resources.hello
+import habit_app.app.shared.generated.resources.log_out
+import habit_app.app.shared.generated.resources.today
 
 /** "Hi, Layla" over a big "Today", with a log out button at the end. */
 @Composable
 fun HomeHeader(userName: String, onLogout: () -> Unit, modifier: Modifier = Modifier) {
-    val strings = HayyaTheme.strings
     Row(modifier.fillMaxWidth().padding(horizontal = 4.dp), verticalAlignment = Alignment.Bottom) {
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(strings.hello(userName), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Text(strings.today, style = MaterialTheme.typography.headlineMedium)
+            Text(stringResource(Res.string.hello, userName), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(stringResource(Res.string.today), style = MaterialTheme.typography.headlineMedium)
         }
         IconButton(onClick = onLogout, modifier = Modifier.size(48.dp)) {
-            HayyaIconImage(HayyaIcon.Logout, contentDescription = strings.logOut, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+            HayyaIconImage(HayyaIcon.Logout, contentDescription = stringResource(Res.string.log_out), tint = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }

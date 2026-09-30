@@ -37,6 +37,10 @@ import os.abuyahya.habit.ui.components.StreakChip
 import os.abuyahya.habit.ui.i18n.Language
 import os.abuyahya.habit.ui.preview.HayyaPreview
 import os.abuyahya.habit.ui.theme.HayyaTheme
+import org.jetbrains.compose.resources.stringResource
+import habit_app.app.shared.generated.resources.Res
+import habit_app.app.shared.generated.resources.demo_group
+import habit_app.app.shared.generated.resources.demo_status
 
 private data class DemoMember(val en: String, val ar: String, val tile: Int, val done: Boolean)
 
@@ -51,7 +55,6 @@ private val demoMembers = listOf(
 /** The sample group card on the Welcome screen that shows what the app is about. It rises in once. */
 @Composable
 fun DemoGroupCard(modifier: Modifier = Modifier) {
-    val strings = HayyaTheme.strings
     val colors = MaterialTheme.colorScheme
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     // Previews show the end state, so the card isn't invisible there.
@@ -73,7 +76,7 @@ fun DemoGroupCard(modifier: Modifier = Modifier) {
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-            Text(strings.demoGroup, style = MaterialTheme.typography.titleMedium.copy(fontSize = 16.sp))
+            Text(stringResource(Res.string.demo_group), style = MaterialTheme.typography.titleMedium.copy(fontSize = 16.sp))
             StreakChip(streak = 5)
         }
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -81,7 +84,7 @@ fun DemoGroupCard(modifier: Modifier = Modifier) {
                 MemberAvatar(initial = (if (rtl) member.ar else member.en).take(1), tile = member.tile, done = member.done)
             }
         }
-        Text(strings.demoStatus, style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
+        Text(stringResource(Res.string.demo_status), style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
     }
 }
 

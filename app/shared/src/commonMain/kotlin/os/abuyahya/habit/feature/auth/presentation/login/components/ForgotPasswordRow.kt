@@ -9,13 +9,15 @@ import androidx.compose.ui.tooling.preview.Preview
 import os.abuyahya.habit.ui.components.LinkButton
 import os.abuyahya.habit.ui.i18n.Language
 import os.abuyahya.habit.ui.preview.HayyaPreview
-import os.abuyahya.habit.ui.theme.HayyaTheme
+import org.jetbrains.compose.resources.stringResource
+import habit_app.app.shared.generated.resources.Res
+import habit_app.app.shared.generated.resources.forgot_password
 
 /** "Forgot password?" at the end side, right under the password field. */
 @Composable
 fun ForgotPasswordRow(onClick: () -> Unit, modifier: Modifier = Modifier) {
     Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-        LinkButton(HayyaTheme.strings.forgotPassword, onClick = onClick)
+        LinkButton(stringResource(Res.string.forgot_password), onClick = onClick)
     }
 }
 

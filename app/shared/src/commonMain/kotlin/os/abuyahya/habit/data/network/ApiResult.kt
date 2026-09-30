@@ -1,5 +1,6 @@
 package os.abuyahya.habit.data.network
 
+import co.touchlab.kermit.Logger
 import io.ktor.client.call.body
 import io.ktor.client.statement.HttpResponse
 import io.ktor.http.isSuccess
@@ -24,6 +25,8 @@ suspend inline fun <reified T> apiCall(request: () -> HttpResponse): ApiResult<T
     } catch (e: CancellationException) {
         throw e // never swallow coroutine cancellation
     } catch (e: Exception) {
+        // The user only sees "offline", so keep the real reason in the log.
+        Logger.withTag("Api").w(e) { "Request failed before a response: ${e::class.simpleName}: ${e.message}" }
         return ApiResult.NetworkError(e)
     }
     return if (response.status.isSuccess()) {

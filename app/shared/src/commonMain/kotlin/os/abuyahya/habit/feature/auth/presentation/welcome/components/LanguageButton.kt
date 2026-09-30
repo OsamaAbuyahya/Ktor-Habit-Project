@@ -17,7 +17,9 @@ import os.abuyahya.habit.ui.components.HayyaIcon
 import os.abuyahya.habit.ui.components.HayyaIconImage
 import os.abuyahya.habit.ui.i18n.Language
 import os.abuyahya.habit.ui.preview.HayyaPreview
-import os.abuyahya.habit.ui.theme.HayyaTheme
+import org.jetbrains.compose.resources.stringResource
+import habit_app.app.shared.generated.resources.Res
+import habit_app.app.shared.generated.resources.other_language
 
 /** Switches English ⇄ Arabic. Its label is always the *other* language, written in that language. */
 @Composable
@@ -34,7 +36,7 @@ fun LanguageButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
     ) {
         HayyaIconImage(HayyaIcon.Language, contentDescription = null, size = 20.dp)
         Text(
-            HayyaTheme.strings.otherLanguage,
+            stringResource(Res.string.other_language),
             modifier = Modifier.padding(start = 8.dp),
             style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Medium),
         )

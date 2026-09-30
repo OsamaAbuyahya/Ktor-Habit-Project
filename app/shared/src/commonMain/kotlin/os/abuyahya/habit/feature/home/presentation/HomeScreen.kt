@@ -21,7 +21,9 @@ import os.abuyahya.habit.ui.components.HayyaScreen
 import os.abuyahya.habit.ui.i18n.Language
 import os.abuyahya.habit.ui.preview.HayyaPreview
 import os.abuyahya.habit.ui.preview.PreviewData
-import os.abuyahya.habit.ui.theme.HayyaTheme
+import org.jetbrains.compose.resources.stringResource
+import habit_app.app.shared.generated.resources.Res
+import habit_app.app.shared.generated.resources.habits_coming_soon
 
 /**
  * Temporary home screen for M1: proves login works and lets you log out.
@@ -29,9 +31,9 @@ import os.abuyahya.habit.ui.theme.HayyaTheme
  */
 @Composable
 fun HomeScreen(user: UserDto, onLogout: () -> Unit) {
-    val strings = HayyaTheme.strings
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
+    val comingSoon = stringResource(Res.string.habits_coming_soon)
 
     HayyaScreen(snackbarHostState) {
         Column(
@@ -39,7 +41,7 @@ fun HomeScreen(user: UserDto, onLogout: () -> Unit) {
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             HomeHeader(userName = user.name, onLogout = onLogout)
-            HomeEmptyState(onCreateHabit = { scope.launch { snackbarHostState.showSnackbar(strings.habitsComingSoon) } })
+            HomeEmptyState(onCreateHabit = { scope.launch { snackbarHostState.showSnackbar(comingSoon) } })
         }
     }
 }

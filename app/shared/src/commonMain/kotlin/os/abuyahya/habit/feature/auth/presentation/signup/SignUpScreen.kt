@@ -27,7 +27,20 @@ import os.abuyahya.habit.ui.components.PasswordToggle
 import os.abuyahya.habit.ui.components.PrimaryButton
 import os.abuyahya.habit.ui.i18n.Language
 import os.abuyahya.habit.ui.preview.HayyaPreview
-import os.abuyahya.habit.ui.theme.HayyaTheme
+import org.jetbrains.compose.resources.stringResource
+import habit_app.app.shared.generated.resources.Res
+import habit_app.app.shared.generated.resources.create_account
+import habit_app.app.shared.generated.resources.creating_account
+import habit_app.app.shared.generated.resources.email
+import habit_app.app.shared.generated.resources.have_account
+import habit_app.app.shared.generated.resources.hide_password
+import habit_app.app.shared.generated.resources.log_in
+import habit_app.app.shared.generated.resources.name
+import habit_app.app.shared.generated.resources.password
+import habit_app.app.shared.generated.resources.password_helper
+import habit_app.app.shared.generated.resources.show_password
+import habit_app.app.shared.generated.resources.sign_up_subtitle
+import habit_app.app.shared.generated.resources.sign_up_title
 
 /** Connects the screen to its ViewModel. The screen itself stays stateless, so it can be previewed. */
 @Composable
@@ -59,19 +72,18 @@ fun SignUpScreen(
     onLogIn: () -> Unit,
     snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
 ) {
-    val strings = HayyaTheme.strings
-    AuthFormLayout(strings.signUpTitle, strings.signUpSubtitle, onBack, snackbarHostState) {
+    AuthFormLayout(stringResource(Res.string.sign_up_title), stringResource(Res.string.sign_up_subtitle), onBack, snackbarHostState) {
         if (state.isOffline) OfflineBanner()
 
         HayyaTextField(
-            label = strings.name,
+            label = stringResource(Res.string.name),
             value = state.name,
             onValueChange = { onIntent(SignUpIntent.NameChanged(it)) },
             error = state.nameProblem?.message,
         )
 
         HayyaTextField(
-            label = strings.email,
+            label = stringResource(Res.string.email),
             value = state.email,
             onValueChange = { onIntent(SignUpIntent.EmailChanged(it)) },
             placeholder = "name@example.com",
@@ -83,7 +95,7 @@ fun SignUpScreen(
         )
 
         HayyaTextField(
-            label = strings.password,
+            label = stringResource(Res.string.password),
             value = state.password,
             onValueChange = { onIntent(SignUpIntent.PasswordChanged(it)) },
             forceLtr = true,
@@ -93,24 +105,24 @@ fun SignUpScreen(
             password = PasswordToggle(
                 visible = state.passwordVisible,
                 onToggle = { onIntent(SignUpIntent.TogglePasswordVisibility) },
-                contentDescription = if (state.passwordVisible) strings.hidePassword else strings.showPassword,
+                contentDescription = if (state.passwordVisible) stringResource(Res.string.hide_password) else stringResource(Res.string.show_password),
             ),
             below = {
                 state.passwordStrength?.let { PasswordMeter(it) }
                 if (state.passwordProblem == null) {
-                    Text(strings.passwordHelper, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(stringResource(Res.string.password_helper), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             },
         )
 
         PrimaryButton(
-            text = if (state.isLoading) strings.creatingAccount else strings.createAccount,
+            text = if (state.isLoading) stringResource(Res.string.creating_account) else stringResource(Res.string.create_account),
             loading = state.isLoading,
             onClick = { onIntent(SignUpIntent.Submit) },
             modifier = Modifier.padding(top = 4.dp),
         )
 
-        SwitchFormRow(strings.haveAccount, strings.logIn, onLogIn)
+        SwitchFormRow(stringResource(Res.string.have_account), stringResource(Res.string.log_in), onLogIn)
     }
 }
 

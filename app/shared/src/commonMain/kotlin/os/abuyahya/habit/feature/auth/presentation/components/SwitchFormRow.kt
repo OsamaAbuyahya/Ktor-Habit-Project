@@ -10,10 +10,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import os.abuyahya.habit.ui.components.LinkButton
-import os.abuyahya.habit.ui.i18n.ArabicStrings
-import os.abuyahya.habit.ui.i18n.EnglishStrings
 import os.abuyahya.habit.ui.i18n.Language
 import os.abuyahya.habit.ui.preview.HayyaPreview
+import org.jetbrains.compose.resources.stringResource
+import habit_app.app.shared.generated.resources.Res
+import habit_app.app.shared.generated.resources.have_account
+import habit_app.app.shared.generated.resources.log_in
 
 /** "Already have an account? Log in" at the bottom of a form. */
 @Composable
@@ -31,11 +33,11 @@ fun SwitchFormRow(question: String, action: String, onAction: () -> Unit, modifi
 @Preview
 @Composable
 private fun SwitchFormRowPreview() = HayyaPreview {
-    SwitchFormRow(EnglishStrings.haveAccount, EnglishStrings.logIn, onAction = {})
+    SwitchFormRow(stringResource(Res.string.have_account), stringResource(Res.string.log_in), onAction = {})
 }
 
 @Preview
 @Composable
 private fun SwitchFormRowArabicPreview() = HayyaPreview(Language.AR) {
-    SwitchFormRow(ArabicStrings.haveAccount, ArabicStrings.logIn, onAction = {})
+    SwitchFormRow(stringResource(Res.string.have_account), stringResource(Res.string.log_in), onAction = {})
 }

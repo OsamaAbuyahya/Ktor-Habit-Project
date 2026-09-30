@@ -12,16 +12,18 @@ import androidx.compose.ui.unit.dp
 import os.abuyahya.habit.ui.components.FieldErrorText
 import os.abuyahya.habit.ui.i18n.Language
 import os.abuyahya.habit.ui.preview.HayyaPreview
-import os.abuyahya.habit.ui.theme.HayyaTheme
+import org.jetbrains.compose.resources.stringResource
+import habit_app.app.shared.generated.resources.Res
+import habit_app.app.shared.generated.resources.error_email_taken
+import habit_app.app.shared.generated.resources.log_in_instead
 
 /** "This email already has an account." with a "Log in instead" link under it. */
 @Composable
 fun EmailTakenError(onLogIn: () -> Unit) {
-    val strings = HayyaTheme.strings
-    FieldErrorText(strings.errorEmailTaken) {
+    FieldErrorText(stringResource(Res.string.error_email_taken)) {
         TextButton(onClick = onLogIn, contentPadding = PaddingValues(0.dp)) {
             Text(
-                strings.logInInstead,
+                stringResource(Res.string.log_in_instead),
                 style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold, textDecoration = TextDecoration.Underline),
                 color = MaterialTheme.colorScheme.primary,
             )

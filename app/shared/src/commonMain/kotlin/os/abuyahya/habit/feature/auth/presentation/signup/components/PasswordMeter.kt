@@ -18,20 +18,24 @@ import os.abuyahya.habit.feature.auth.presentation.signup.PasswordStrength
 import os.abuyahya.habit.ui.i18n.Language
 import os.abuyahya.habit.ui.preview.HayyaPreview
 import os.abuyahya.habit.ui.theme.HayyaTheme
+import org.jetbrains.compose.resources.stringResource
+import habit_app.app.shared.generated.resources.Res
+import habit_app.app.shared.generated.resources.password_okay
+import habit_app.app.shared.generated.resources.password_strong
+import habit_app.app.shared.generated.resources.password_weak
 
 /** Four bars and a label under the password field: Weak (red), Okay (amber), Strong (green). */
 @Composable
 fun PasswordMeter(strength: PasswordStrength, modifier: Modifier = Modifier) {
-    val strings = HayyaTheme.strings
     val color = when (strength) {
         PasswordStrength.Weak -> MaterialTheme.colorScheme.error
         PasswordStrength.Okay -> HayyaTheme.colors.warning
         PasswordStrength.Strong -> HayyaTheme.colors.success
     }
     val label = when (strength) {
-        PasswordStrength.Weak -> strings.passwordWeak
-        PasswordStrength.Okay -> strings.passwordOkay
-        PasswordStrength.Strong -> strings.passwordStrong
+        PasswordStrength.Weak -> stringResource(Res.string.password_weak)
+        PasswordStrength.Okay -> stringResource(Res.string.password_okay)
+        PasswordStrength.Strong -> stringResource(Res.string.password_strong)
     }
     Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(4.dp)) {

@@ -22,12 +22,15 @@ import androidx.compose.ui.unit.sp
 import os.abuyahya.habit.ui.components.PrimaryButton
 import os.abuyahya.habit.ui.i18n.Language
 import os.abuyahya.habit.ui.preview.HayyaPreview
-import os.abuyahya.habit.ui.theme.HayyaTheme
+import org.jetbrains.compose.resources.stringResource
+import habit_app.app.shared.generated.resources.Res
+import habit_app.app.shared.generated.resources.create_first_habit
+import habit_app.app.shared.generated.resources.empty_body
+import habit_app.app.shared.generated.resources.empty_title
 
 /** The design's "No habits yet" state: a tilted 🌱 tile, a short message, and one action. */
 @Composable
 fun HomeEmptyState(onCreateHabit: () -> Unit, modifier: Modifier = Modifier) {
-    val strings = HayyaTheme.strings
     Column(
         modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 40.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -43,16 +46,16 @@ fun HomeEmptyState(onCreateHabit: () -> Unit, modifier: Modifier = Modifier) {
         ) {
             Text("🌱", fontSize = 60.sp)
         }
-        Text(strings.emptyTitle, style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
+        Text(stringResource(Res.string.empty_title), style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
         Text(
-            strings.emptyBody,
+            stringResource(Res.string.empty_body),
             style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
             modifier = Modifier.widthIn(max = 280.dp),
         )
         PrimaryButton(
-            text = strings.createFirstHabit,
+            text = stringResource(Res.string.create_first_habit),
             onClick = onCreateHabit,
             modifier = Modifier.padding(top = 8.dp).widthIn(max = 320.dp),
         )

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texts from the Hayya prototype. Keep the same keys in values/ (English) and values-ar/ (Arabic). -->
+<resources>
+
+    <!-- General -->
+    <string name="app_name">هيّا</string>
+    <string name="other_language">English</string>
+    <string name="back">رجوع</string>
+    <string name="try_again">حاول مجددًا</string>
+
+    <!-- Welcome -->
+    <string name="tagline">عاداتك اليومية، مع أصدقائك.</string>
+    <string name="welcome_body">اختر عادة، وسجّل كل يوم، وشاهد من سجّل من أصدقائك اليوم.</string>
+    <string name="demo_group">شلة الصباح</string>
+    <string name="demo_status">سجّل 4 من 5 اليوم</string>
+    <string name="sign_up">إنشاء حساب</string>
+    <string name="log_in">تسجيل الدخول</string>
+
+    <!-- Sign up -->
+    <string name="sign_up_title">أنشئ حسابك</string>
+    <string name="sign_up_subtitle">لن يستغرق أكثر من دقيقة.</string>
+    <string name="name">الاسم</string>
+    <string name="email">البريد الإلكتروني</string>
+    <string name="password">كلمة المرور</string>
+    <string name="password_helper">8 أحرف على الأقل، منها رقم واحد</string>
+    <string name="create_account">إنشاء الحساب</string>
+    <string name="creating_account">جارٍ إنشاء الحساب…</string>
+    <string name="have_account">لديك حساب بالفعل؟</string>
+    <string name="log_in_instead">سجّل الدخول بدلاً من ذلك</string>
+    <string name="password_weak">ضعيفة</string>
+    <string name="password_okay">مقبولة</string>
+    <string name="password_strong">قوية</string>
+    <string name="show_password">إظهار كلمة المرور</string>
+    <string name="hide_password">إخفاء كلمة المرور</string>
+
+    <!-- Log in -->
+    <string name="log_in_title">أهلاً بعودتك</string>
+    <string name="log_in_subtitle">أصدقاؤك يسجّلون الآن.</string>
+    <string name="forgot_password">نسيت كلمة المرور؟</string>
+    <string name="logging_in">جارٍ تسجيل الدخول…</string>
+    <string name="no_account">جديد هنا؟</string>
+    <string name="forgot_password_soon">استعادة كلمة المرور قريبًا</string>
+
+    <!-- Errors -->
+    <string name="error_name_required">أخبرنا باسمك.</string>
+    <string name="error_name_too_long">الحد الأقصى 50 حرفًا.</string>
+    <string name="error_email_invalid">يبدو أن البريد الإلكتروني غير صحيح.</string>
+    <string name="error_email_taken">هذا البريد مسجّل لدينا بالفعل.</string>
+    <string name="error_password_weak">كلمة المرور سهلة التخمين. استخدم 8 أحرف أو أكثر مع رقم.</string>
+    <string name="error_password_wrong">كلمة المرور غير صحيحة. حاول مجددًا أو أعد تعيينها.</string>
+    <string name="error_password_required">أدخل كلمة المرور.</string>
+    <string name="offline_title">لا يوجد اتصال بالإنترنت</string>
+    <string name="offline_body">تحقق من اتصالك وحاول مجددًا.</string>
+    <string name="error_generic">حدث خطأ ما. حاول مجددًا بعد قليل.</string>
+
+    <!-- Today (placeholder until M2) -->
+    <string name="today">اليوم</string>
+    <string name="hello">أهلاً، %1$s</string>
+    <string name="empty_title">لا توجد عادات بعد</string>
+    <string name="empty_body">ابدأ بشيء صغير تريد فعله كل يوم.</string>
+    <string name="create_first_habit">أنشئ عادتك الأولى</string>
+    <string name="habits_coming_soon">إنشاء العادات قادم في التحديث القادم</string>
+    <string name="log_out">تسجيل الخروج</string>
+</resources>

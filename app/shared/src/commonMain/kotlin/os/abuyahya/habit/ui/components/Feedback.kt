@@ -23,6 +23,10 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import os.abuyahya.habit.ui.theme.HayyaTheme
+import org.jetbrains.compose.resources.stringResource
+import habit_app.app.shared.generated.resources.Res
+import habit_app.app.shared.generated.resources.offline_body
+import habit_app.app.shared.generated.resources.offline_title
 
 /** A full-width message box, for example "You're offline". */
 @Composable
@@ -52,11 +56,10 @@ fun Banner(
 
 @Composable
 fun OfflineBanner(modifier: Modifier = Modifier) {
-    val strings = HayyaTheme.strings
     Banner(
         icon = HayyaIcon.WifiOff,
-        title = strings.offlineTitle,
-        body = strings.offlineBody,
+        title = stringResource(Res.string.offline_title),
+        body = stringResource(Res.string.offline_body),
         containerColor = HayyaTheme.colors.warningContainer,
         contentColor = HayyaTheme.colors.onWarningContainer,
         modifier = modifier,

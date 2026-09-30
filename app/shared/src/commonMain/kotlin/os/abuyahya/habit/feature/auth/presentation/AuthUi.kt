@@ -1,40 +1,45 @@
 package os.abuyahya.habit.feature.auth.presentation
 
 import androidx.compose.runtime.Composable
+import habit_app.app.shared.generated.resources.Res
+import habit_app.app.shared.generated.resources.error_name_required
+import habit_app.app.shared.generated.resources.error_name_too_long
+import habit_app.app.shared.generated.resources.error_email_invalid
+import habit_app.app.shared.generated.resources.error_email_taken
+import habit_app.app.shared.generated.resources.error_password_weak
+import habit_app.app.shared.generated.resources.error_password_required
+import habit_app.app.shared.generated.resources.error_password_wrong
+import habit_app.app.shared.generated.resources.forgot_password_soon
+import habit_app.app.shared.generated.resources.error_generic
+import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.stringResource
 import os.abuyahya.habit.api.ErrorCodes
 import os.abuyahya.habit.api.FieldError
-import os.abuyahya.habit.ui.theme.HayyaTheme
 
 /**
  * A problem with one form field. ViewModels use these, not text, so they stay testable
  * and the message follows the current language.
  */
-enum class FieldProblem {
-    NameRequired, NameTooLong, EmailInvalid, EmailTaken, PasswordWeak, PasswordRequired, PasswordWrong;
+enum class FieldProblem(val resource: StringResource) {
+    NameRequired(Res.string.error_name_required),
+    NameTooLong(Res.string.error_name_too_long),
+    EmailInvalid(Res.string.error_email_invalid),
+    EmailTaken(Res.string.error_email_taken),
+    PasswordWeak(Res.string.error_password_weak),
+    PasswordRequired(Res.string.error_password_required),
+    PasswordWrong(Res.string.error_password_wrong);
 
     val message: String
-        @Composable get() = HayyaTheme.strings.let {
-            when (this) {
-                NameRequired -> it.errorNameRequired
-                NameTooLong -> it.errorNameTooLong
-                EmailInvalid -> it.errorEmailInvalid
-                EmailTaken -> it.errorEmailTaken
-                PasswordWeak -> it.errorPasswordWeak
-                PasswordRequired -> it.errorPasswordRequired
-                PasswordWrong -> it.errorPasswordWrong
-            }
-        }
+        @Composable get() = stringResource(resource)
 }
 
 /** A one-time message shown in a snackbar. */
-enum class AuthMessage {
-    ForgotPasswordSoon, Generic;
+enum class AuthMessage(val resource: StringResource) {
+    ForgotPasswordSoon(Res.string.forgot_password_soon),
+    Generic(Res.string.error_generic);
 
     val text: String
-        @Composable get() = when (this) {
-            ForgotPasswordSoon -> HayyaTheme.strings.forgotPasswordSoon
-            Generic -> HayyaTheme.strings.errorGeneric
-        }
+        @Composable get() = stringResource(resource)
 }
 
 /** Maps shared validation codes (from the app's own check or the server) to form problems, by field. */

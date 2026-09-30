@@ -23,6 +23,9 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import os.abuyahya.habit.ui.theme.HayyaTheme
+import org.jetbrains.compose.resources.stringResource
+import habit_app.app.shared.generated.resources.Res
+import habit_app.app.shared.generated.resources.back
 
 /**
  * Every screen's frame: the blue top wash fading into the background, safe-area and keyboard insets (safeDrawing includes the keyboard),
@@ -56,7 +59,7 @@ fun HayyaScreen(
 fun BackBar(onBack: () -> Unit) {
     Row(Modifier.heightIn(min = 56.dp).padding(horizontal = 8.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
         IconButton(onClick = onBack, modifier = Modifier.size(48.dp)) {
-            HayyaIconImage(HayyaIcon.ArrowBack, contentDescription = HayyaTheme.strings.back, tint = MaterialTheme.colorScheme.onSurface)
+            HayyaIconImage(HayyaIcon.ArrowBack, contentDescription = stringResource(Res.string.back), tint = MaterialTheme.colorScheme.onSurface)
         }
     }
 }

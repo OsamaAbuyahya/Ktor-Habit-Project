@@ -21,7 +21,18 @@ import os.abuyahya.habit.ui.components.PasswordToggle
 import os.abuyahya.habit.ui.components.PrimaryButton
 import os.abuyahya.habit.ui.i18n.Language
 import os.abuyahya.habit.ui.preview.HayyaPreview
-import os.abuyahya.habit.ui.theme.HayyaTheme
+import org.jetbrains.compose.resources.stringResource
+import habit_app.app.shared.generated.resources.Res
+import habit_app.app.shared.generated.resources.email
+import habit_app.app.shared.generated.resources.hide_password
+import habit_app.app.shared.generated.resources.log_in
+import habit_app.app.shared.generated.resources.log_in_subtitle
+import habit_app.app.shared.generated.resources.log_in_title
+import habit_app.app.shared.generated.resources.logging_in
+import habit_app.app.shared.generated.resources.no_account
+import habit_app.app.shared.generated.resources.password
+import habit_app.app.shared.generated.resources.show_password
+import habit_app.app.shared.generated.resources.sign_up
 
 /** Connects the screen to its ViewModel. The screen itself stays stateless, so it can be previewed. */
 @Composable
@@ -53,12 +64,11 @@ fun LoginScreen(
     onSignUp: () -> Unit,
     snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
 ) {
-    val strings = HayyaTheme.strings
-    AuthFormLayout(strings.logInTitle, strings.logInSubtitle, onBack, snackbarHostState) {
+    AuthFormLayout(stringResource(Res.string.log_in_title), stringResource(Res.string.log_in_subtitle), onBack, snackbarHostState) {
         if (state.isOffline) OfflineBanner()
 
         HayyaTextField(
-            label = strings.email,
+            label = stringResource(Res.string.email),
             value = state.email,
             onValueChange = { onIntent(LoginIntent.EmailChanged(it)) },
             placeholder = "name@example.com",
@@ -68,7 +78,7 @@ fun LoginScreen(
         )
 
         HayyaTextField(
-            label = strings.password,
+            label = stringResource(Res.string.password),
             value = state.password,
             onValueChange = { onIntent(LoginIntent.PasswordChanged(it)) },
             forceLtr = true,
@@ -78,19 +88,19 @@ fun LoginScreen(
             password = PasswordToggle(
                 visible = state.passwordVisible,
                 onToggle = { onIntent(LoginIntent.TogglePasswordVisibility) },
-                contentDescription = if (state.passwordVisible) strings.hidePassword else strings.showPassword,
+                contentDescription = if (state.passwordVisible) stringResource(Res.string.hide_password) else stringResource(Res.string.show_password),
             ),
             // Sits right under the field, closer than the normal form spacing, like in the design.
             below = { ForgotPasswordRow(onClick = { onIntent(LoginIntent.ForgotPassword) }) },
         )
 
         PrimaryButton(
-            text = if (state.isLoading) strings.loggingIn else strings.logIn,
+            text = if (state.isLoading) stringResource(Res.string.logging_in) else stringResource(Res.string.log_in),
             loading = state.isLoading,
             onClick = { onIntent(LoginIntent.Submit) },
         )
 
-        SwitchFormRow(strings.noAccount, strings.signUp, onSignUp)
+        SwitchFormRow(stringResource(Res.string.no_account), stringResource(Res.string.sign_up), onSignUp)
     }
 }
 

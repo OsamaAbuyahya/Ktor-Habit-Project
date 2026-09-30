@@ -67,6 +67,7 @@ kotlin {
             implementation(libs.koin.core)
             implementation(libs.koin.composeViewmodel)
             implementation(libs.multiplatformSettings)
+            implementation(libs.kermit)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)

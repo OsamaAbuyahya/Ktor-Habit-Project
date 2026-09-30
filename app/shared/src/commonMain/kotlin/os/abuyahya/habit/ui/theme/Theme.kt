@@ -12,10 +12,8 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import os.abuyahya.habit.ui.i18n.AppLocale
 import os.abuyahya.habit.ui.i18n.Language
-import os.abuyahya.habit.ui.i18n.LocalStrings
-import os.abuyahya.habit.ui.i18n.Strings
-import os.abuyahya.habit.ui.i18n.stringsFor
 
 /** 4dp grid. Screen margin is `xl` (24) on forms and 20 on lists. */
 @Immutable
@@ -47,25 +45,24 @@ object HayyaTheme {
         @Composable @ReadOnlyComposable get() = LocalHayyaColors.current
     val spacing: HayyaSpacing
         @Composable @ReadOnlyComposable get() = LocalHayyaSpacing.current
-    val strings: Strings
-        @Composable @ReadOnlyComposable get() = LocalStrings.current
 }
 
-/** Applies colors, type, shapes, texts and layout direction (RTL for Arabic) for [language]. */
+/** Applies colors, type, shapes, the texts' language and layout direction (RTL for Arabic) for [language]. */
 @Composable
 fun HayyaTheme(language: Language, content: @Composable () -> Unit) {
     val rtl = language == Language.AR
-    CompositionLocalProvider(
-        LocalLayoutDirection provides if (rtl) LayoutDirection.Rtl else LayoutDirection.Ltr,
-        LocalStrings provides stringsFor(language),
-        LocalHayyaColors provides HayyaColors(),
-        LocalHayyaSpacing provides HayyaSpacing(),
-    ) {
-        MaterialTheme(
-            colorScheme = HayyaLightColors,
-            typography = hayyaTypography(rtl),
-            shapes = HayyaShapes,
-            content = content,
-        )
+    AppLocale(language) {
+        CompositionLocalProvider(
+            LocalLayoutDirection provides if (rtl) LayoutDirection.Rtl else LayoutDirection.Ltr,
+            LocalHayyaColors provides HayyaColors(),
+            LocalHayyaSpacing provides HayyaSpacing(),
+        ) {
+            MaterialTheme(
+                colorScheme = HayyaLightColors,
+                typography = hayyaTypography(rtl),
+                shapes = HayyaShapes,
+                content = content,
+            )
+        }
     }
 }

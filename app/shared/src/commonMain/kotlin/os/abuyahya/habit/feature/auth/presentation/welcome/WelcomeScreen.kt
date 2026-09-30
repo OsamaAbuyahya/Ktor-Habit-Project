@@ -29,7 +29,13 @@ import os.abuyahya.habit.ui.components.PrimaryButton
 import os.abuyahya.habit.ui.components.SecondaryButton
 import os.abuyahya.habit.ui.i18n.Language
 import os.abuyahya.habit.ui.preview.HayyaPreview
-import os.abuyahya.habit.ui.theme.HayyaTheme
+import org.jetbrains.compose.resources.stringResource
+import habit_app.app.shared.generated.resources.Res
+import habit_app.app.shared.generated.resources.app_name
+import habit_app.app.shared.generated.resources.log_in
+import habit_app.app.shared.generated.resources.sign_up
+import habit_app.app.shared.generated.resources.tagline
+import habit_app.app.shared.generated.resources.welcome_body
 
 @Composable
 fun WelcomeScreen(
@@ -37,7 +43,6 @@ fun WelcomeScreen(
     onSignUp: () -> Unit,
     onLogIn: () -> Unit,
 ) {
-    val strings = HayyaTheme.strings
     HayyaScreen {
         // Fills the screen on tall phones (the card area takes the extra space) and scrolls on small ones.
         BoxWithConstraints(Modifier.fillMaxSize()) {
@@ -60,17 +65,17 @@ fun WelcomeScreen(
 
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(
-                        strings.appName,
+                        stringResource(Res.string.app_name),
                         style = MaterialTheme.typography.headlineMedium.copy(fontSize = 36.sp),
                         color = MaterialTheme.colorScheme.primary,
                     )
-                    Text(strings.tagline, style = MaterialTheme.typography.headlineSmall)
-                    Text(strings.welcomeBody, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(stringResource(Res.string.tagline), style = MaterialTheme.typography.headlineSmall)
+                    Text(stringResource(Res.string.welcome_body), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
 
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    PrimaryButton(text = strings.signUp, onClick = onSignUp)
-                    SecondaryButton(text = strings.logIn, onClick = onLogIn)
+                    PrimaryButton(text = stringResource(Res.string.sign_up), onClick = onSignUp)
+                    SecondaryButton(text = stringResource(Res.string.log_in), onClick = onLogIn)
                 }
             }
         }
