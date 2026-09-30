@@ -95,10 +95,12 @@ A habit app with small-group accountability: you and a few friends do a challeng
 
 ## M2: Habits
 
-- [ ] `habits` table
-- [ ] `GET/POST/PUT/DELETE /habits`: only the owner can see or change a habit
-- [ ] Routes → Service → Repository layers
-- [ ] Tests, including "user A cannot see user B's habit"
+- [x] `habits` table (`V2__create_habits.sql`): owner, name, emoji, color, reminder time
+- [x] Shared `HabitDto`, `HabitRequest` and `HabitRules` in `core`
+- [x] `GET/POST /api/v1/habits`, `GET/PUT/DELETE /api/v1/habits/{id}`
+- [x] Authorization: every query is limited to the caller's habits; another user's habit returns 404
+- [x] `habits/` feature in `api` / `domain` / `data`
+- [x] Tests: CRUD, validation, "user A cannot see or change user B's habit", service unit tests
 - [ ] App: "My habits" screen, plus create and edit screens
 
 ## M3: Check-ins and streaks

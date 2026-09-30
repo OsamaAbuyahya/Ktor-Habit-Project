@@ -34,6 +34,9 @@ object ErrorCodes {
     const val EMAIL_TAKEN = "EMAIL_TAKEN"
     const val INVALID_CREDENTIALS = "INVALID_CREDENTIALS"
 
+    // Habits
+    const val HABIT_NOT_FOUND = "HABIT_NOT_FOUND"
+
     // Field validation
     const val NAME_EMPTY = "NAME_EMPTY"
     const val NAME_TOO_LONG = "NAME_TOO_LONG"
@@ -42,4 +45,7 @@ object ErrorCodes {
     const val PASSWORD_TOO_SHORT = "PASSWORD_TOO_SHORT"
     const val PASSWORD_TOO_LONG = "PASSWORD_TOO_LONG"
     const val PASSWORD_NEEDS_NUMBER = "PASSWORD_NEEDS_NUMBER"
+    const val EMOJI_INVALID = "EMOJI_INVALID"
+    const val COLOR_INVALID = "COLOR_INVALID"
+    const val REMINDER_TIME_INVALID = "REMINDER_TIME_INVALID"
 }

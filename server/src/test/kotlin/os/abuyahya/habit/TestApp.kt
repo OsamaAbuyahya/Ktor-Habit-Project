@@ -1,6 +1,12 @@
 package os.abuyahya.habit
 
 import io.ktor.client.*
+import io.ktor.client.call.*
+import io.ktor.client.request.*
+import io.ktor.http.*
+import os.abuyahya.habit.api.ApiRoutes
+import os.abuyahya.habit.api.AuthResponse
+import os.abuyahya.habit.api.RegisterRequest
 import io.ktor.client.plugins.contentnegotiation.*
 import io.ktor.serialization.kotlinx.json.*
 import io.ktor.server.config.*
@@ -36,3 +42,10 @@ fun testApp(block: suspend ApplicationTestBuilder.(client: HttpClient) -> Unit) 
 
 /** Tests share one database, so each test uses its own email to stay independent. */
 fun uniqueEmail() = "user-${UUID.randomUUID()}@example.com"
+
+/** Registers a new user and returns their login token. */
+suspend fun HttpClient.registerUser(name: String = "Sara"): String =
+    post(ApiRoutes.REGISTER) {
+        contentType(ContentType.Application.Json)
+        setBody(RegisterRequest(name, uniqueEmail(), "password123"))
+    }.body<AuthResponse>().token

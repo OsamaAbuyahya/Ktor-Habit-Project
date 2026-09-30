@@ -9,4 +9,9 @@ object ApiRoutes {
     const val REGISTER = "$V1/auth/register"
     const val LOGIN = "$V1/auth/login"
     const val ME = "$V1/me"
+
+    const val HABITS = "$V1/habits"
+    /** Server route pattern; the app uses [habit]. */
+    const val HABIT = "$V1/habits/{id}"
+    fun habit(id: String) = "$HABITS/$id"
 }

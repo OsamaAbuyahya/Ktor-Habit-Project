@@ -6,6 +6,8 @@ import io.ktor.server.routing.*
 import org.jetbrains.exposed.v1.jdbc.Database
 import os.abuyahya.habit.auth.api.authRoutes
 import os.abuyahya.habit.auth.domain.AuthService
+import os.abuyahya.habit.habits.api.habitRoutes
+import os.abuyahya.habit.habits.domain.HabitService
 import os.abuyahya.habit.health.healthRoutes
 import os.abuyahya.habit.security.JWT_AUTH
 import os.abuyahya.habit.users.api.userRoutes
@@ -16,6 +18,7 @@ fun Application.configureRouting(
     database: Database,
     authService: AuthService,
     userService: UserService,
+    habitService: HabitService,
 ) {
     routing {
         healthRoutes(database)
@@ -23,6 +26,7 @@ fun Application.configureRouting(
 
         authenticate(JWT_AUTH) {
             userRoutes(userService)
+            habitRoutes(habitService)
         }
     }
 }
