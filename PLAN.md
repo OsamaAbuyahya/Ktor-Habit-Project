@@ -90,7 +90,8 @@ A habit app with small-group accountability: you and a few friends do a challeng
 - [x] App: stay logged in after restart (checks the token with `/me` in the background; works offline)
 - [x] Shared rule: passwords need a number (design requirement), enforced by app and server
 - [x] App tests: repository (fake server), both ViewModels, password meter; on Android and iOS
-- [ ] Try it on the iOS simulator
+- [x] Tried on the Android emulator and the iOS simulator (English and Arabic)
+- [x] Texts in string resources (`values/`, `values-ar/`) with in-app language switching
 
 ## M2: Habits
 
