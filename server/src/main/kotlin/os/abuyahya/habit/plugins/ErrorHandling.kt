@@ -1,4 +1,4 @@
-package os.abuyahya.habit.errors
+package os.abuyahya.habit.plugins
 
 import io.ktor.http.*
 import io.ktor.server.application.*
@@ -7,13 +7,24 @@ import io.ktor.server.plugins.statuspages.*
 import io.ktor.server.response.*
 import os.abuyahya.habit.api.ApiError
 import os.abuyahya.habit.api.ErrorCodes
+import os.abuyahya.habit.auth.api.authErrorResponses
+import os.abuyahya.habit.errors.ValidationException
+import os.abuyahya.habit.security.UnauthorizedException
 
 /** Every error leaves the server in the same [ApiError] format. */
 fun Application.configureErrorHandling() {
     install(StatusPages) {
-        exception<AppException> { call, e ->
-            call.respond(e.status, ApiError(e.code, e.message, e.fields))
+        // Shared errors
+        exception<ValidationException> { call, e ->
+            call.respond(HttpStatusCode.BadRequest, ApiError(ErrorCodes.VALIDATION_FAILED, e.message!!, e.fields))
         }
+        exception<UnauthorizedException> { call, e ->
+            call.respond(HttpStatusCode.Unauthorized, ApiError(ErrorCodes.UNAUTHORIZED, e.message!!))
+        }
+
+        // Each feature maps its own domain errors
+        authErrorResponses()
+
         // Malformed JSON, missing fields, wrong types.
         exception<BadRequestException> { call, _ ->
             call.respond(HttpStatusCode.BadRequest, ApiError(ErrorCodes.INVALID_BODY, "The request body is not valid"))

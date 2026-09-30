@@ -1,4 +1,4 @@
-package os.abuyahya.habit.users
+package os.abuyahya.habit.users.data
 
 import org.jetbrains.exposed.v1.core.ResultRow
 import org.jetbrains.exposed.v1.core.eq
@@ -7,12 +7,13 @@ import org.jetbrains.exposed.v1.jdbc.Database
 import org.jetbrains.exposed.v1.jdbc.insert
 import org.jetbrains.exposed.v1.jdbc.selectAll
 import os.abuyahya.habit.database.query
+import os.abuyahya.habit.users.domain.User
+import os.abuyahya.habit.users.domain.UserRepository
 import java.util.UUID
 
-class UserRepository(private val database: Database) {
+class ExposedUserRepository(private val database: Database) : UserRepository {
 
-    /** Returns the new user, or null if the email is already used. */
-    suspend fun create(name: String, email: String, passwordHash: String): User? = try {
+    override suspend fun create(name: String, email: String, passwordHash: String): User? = try {
         database.query {
             UsersTable.insert {
                 it[id] = UUID.randomUUID()
@@ -26,11 +27,11 @@ class UserRepository(private val database: Database) {
         if (e.sqlState == UNIQUE_VIOLATION) null else throw e
     }
 
-    suspend fun findByEmail(email: String): User? = database.query {
+    override suspend fun findByEmail(email: String): User? = database.query {
         UsersTable.selectAll().where { UsersTable.email eq email }.singleOrNull()?.toUser()
     }
 
-    suspend fun findById(id: UUID): User? = database.query {
+    override suspend fun findById(id: UUID): User? = database.query {
         UsersTable.selectAll().where { UsersTable.id eq id }.singleOrNull()?.toUser()
     }
 

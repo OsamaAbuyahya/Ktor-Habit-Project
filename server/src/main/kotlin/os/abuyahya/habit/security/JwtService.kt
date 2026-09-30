@@ -1,9 +1,10 @@
-package os.abuyahya.habit.auth
+package os.abuyahya.habit.security
 
 import com.auth0.jwt.JWT
 import com.auth0.jwt.JWTVerifier
 import com.auth0.jwt.algorithms.Algorithm
 import io.ktor.server.config.*
+import os.abuyahya.habit.auth.domain.TokenIssuer
 import java.time.Clock
 import java.time.Duration
 import java.util.UUID
@@ -25,7 +26,7 @@ data class JwtConfig(
 }
 
 /** Creates and verifies login tokens. The token's subject is the user's id. */
-class JwtService(private val config: JwtConfig, private val clock: Clock = Clock.systemUTC()) {
+class JwtService(private val config: JwtConfig, private val clock: Clock = Clock.systemUTC()) : TokenIssuer {
     private val algorithm = Algorithm.HMAC256(config.secret)
 
     val verifier: JWTVerifier = JWT.require(algorithm)
@@ -33,7 +34,7 @@ class JwtService(private val config: JwtConfig, private val clock: Clock = Clock
         .withAudience(config.audience)
         .build()
 
-    fun createToken(userId: UUID): String {
+    override fun issue(userId: UUID): String {
         val now = clock.instant()
         return JWT.create()
             .withSubject(userId.toString())

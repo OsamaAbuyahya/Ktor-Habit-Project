@@ -2,14 +2,17 @@ package os.abuyahya.habit
 
 import io.ktor.server.application.*
 import io.ktor.server.netty.*
-import os.abuyahya.habit.auth.AuthService
-import os.abuyahya.habit.auth.JwtConfig
-import os.abuyahya.habit.auth.JwtService
-import os.abuyahya.habit.auth.PasswordHasher
-import os.abuyahya.habit.auth.configureAuthentication
+import os.abuyahya.habit.auth.domain.AuthService
 import os.abuyahya.habit.database.configureDatabase
-import os.abuyahya.habit.errors.configureErrorHandling
-import os.abuyahya.habit.users.UserRepository
+import os.abuyahya.habit.plugins.configureErrorHandling
+import os.abuyahya.habit.plugins.configureRouting
+import os.abuyahya.habit.plugins.configureSecurity
+import os.abuyahya.habit.plugins.configureSerialization
+import os.abuyahya.habit.security.Argon2PasswordHasher
+import os.abuyahya.habit.security.JwtConfig
+import os.abuyahya.habit.security.JwtService
+import os.abuyahya.habit.users.data.ExposedUserRepository
+import os.abuyahya.habit.users.domain.UserService
 
 fun main(args: Array<String>) {
     EngineMain.main(args)
@@ -19,12 +22,16 @@ fun Application.module() {
     val database = configureDatabase()
 
     // Dependencies are created by hand for now. When there are many more, Koin can do this for us.
+    // data
+    val userRepository = ExposedUserRepository(database)
+    // security
     val jwtService = JwtService(JwtConfig.from(environment.config))
-    val userRepository = UserRepository(database)
-    val authService = AuthService(userRepository, PasswordHasher(), jwtService)
+    // domain
+    val userService = UserService(userRepository)
+    val authService = AuthService(userRepository, Argon2PasswordHasher(), jwtService)
 
     configureSerialization()
     configureErrorHandling()
-    configureAuthentication(jwtService)
-    configureRouting(database, authService, userRepository)
+    configureSecurity(jwtService)
+    configureRouting(database, authService, userService)
 }

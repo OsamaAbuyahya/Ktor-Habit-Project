@@ -34,7 +34,7 @@ A habit app with small-group accountability: you and a few friends do a challeng
 
 | Area | Server | App |
 |---|---|---|
-| Architecture | Routes → Service → Repository | MVI + Clean Architecture |
+| Architecture | Per feature: `api` (routes) → `domain` (services, pure Kotlin) ← `data` (Exposed); guarded by `ArchitectureTest` | MVI + Clean Architecture, use cases between repository and ViewModel |
 | Dependency injection | By hand in `Application.module()` for now; Koin when it grows | Koin |
 | Database | PostgreSQL + Exposed + Flyway | Local cache later: Room KMP |
 | Networking | — | Ktor client, with DTOs from `core` |

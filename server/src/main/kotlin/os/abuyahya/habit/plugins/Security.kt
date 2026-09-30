@@ -1,4 +1,4 @@
-package os.abuyahya.habit.auth
+package os.abuyahya.habit.plugins
 
 import io.ktor.http.*
 import io.ktor.server.application.*
@@ -7,15 +7,13 @@ import io.ktor.server.auth.jwt.*
 import io.ktor.server.response.*
 import os.abuyahya.habit.api.ApiError
 import os.abuyahya.habit.api.ErrorCodes
-import os.abuyahya.habit.errors.UnauthorizedException
+import os.abuyahya.habit.security.JWT_AUTH
+import os.abuyahya.habit.security.JwtService
+import os.abuyahya.habit.security.UserPrincipal
 import java.util.UUID
 
-const val JWT_AUTH = "jwt"
-
-/** Who is calling. Available in routes inside `authenticate(JWT_AUTH) { }`. */
-data class UserPrincipal(val userId: UUID)
-
-fun Application.configureAuthentication(jwtService: JwtService) {
+/** Checks the JWT on protected routes and puts a [UserPrincipal] on the call. */
+fun Application.configureSecurity(jwtService: JwtService) {
     install(Authentication) {
         jwt(JWT_AUTH) {
             verifier(jwtService.verifier)
@@ -30,6 +28,3 @@ fun Application.configureAuthentication(jwtService: JwtService) {
         }
     }
 }
-
-/** The caller's user id. Only call this inside `authenticate(JWT_AUTH) { }`. */
-fun ApplicationCall.userId(): UUID = principal<UserPrincipal>()?.userId ?: throw UnauthorizedException()

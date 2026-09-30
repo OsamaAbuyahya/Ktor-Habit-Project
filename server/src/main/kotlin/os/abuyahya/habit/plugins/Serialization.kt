@@ -1,4 +1,4 @@
-package os.abuyahya.habit
+package os.abuyahya.habit.plugins
 
 import io.ktor.serialization.kotlinx.json.*
 import io.ktor.server.application.*

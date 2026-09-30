@@ -1,13 +1,15 @@
-package os.abuyahya.habit
+package os.abuyahya.habit.auth.api
 
 import io.ktor.client.*
 import io.ktor.client.call.*
 import io.ktor.client.request.*
 import io.ktor.http.*
 import os.abuyahya.habit.api.*
+import os.abuyahya.habit.testApp
+import os.abuyahya.habit.uniqueEmail
 import kotlin.test.*
 
-class AuthTest {
+class AuthRoutesTest {
 
     private suspend fun HttpClient.register(
         email: String = uniqueEmail(),
