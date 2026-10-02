@@ -63,6 +63,7 @@ fun HayyaTextField(
     onImeAction: () -> Unit = {},
     forceLtr: Boolean = false,
     password: PasswordToggle? = null,
+    labelTrailing: (@Composable () -> Unit)? = null,
     below: @Composable () -> Unit = {},
 ) {
     val colors = MaterialTheme.colorScheme
@@ -79,11 +80,15 @@ fun HayyaTextField(
     )
 
     Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Text(
-            label,
-            style = MaterialTheme.typography.bodyMedium.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Medium),
-            color = colors.onSurfaceVariant,
-        )
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                label,
+                style = MaterialTheme.typography.bodyMedium.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Medium),
+                color = colors.onSurfaceVariant,
+                modifier = Modifier.weight(1f),
+            )
+            labelTrailing?.invoke()
+        }
         BasicTextField(
             value = value,
             onValueChange = onValueChange,

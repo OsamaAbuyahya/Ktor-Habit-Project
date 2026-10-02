@@ -38,6 +38,7 @@ internal val HayyaShapes = Shapes(
 
 private val LocalHayyaColors = staticCompositionLocalOf { HayyaColors() }
 private val LocalHayyaSpacing = staticCompositionLocalOf { HayyaSpacing() }
+private val LocalLanguage = staticCompositionLocalOf { Language.EN }
 
 /** The Hayya tokens that don't fit in [MaterialTheme]. */
 object HayyaTheme {
@@ -45,6 +46,9 @@ object HayyaTheme {
         @Composable @ReadOnlyComposable get() = LocalHayyaColors.current
     val spacing: HayyaSpacing
         @Composable @ReadOnlyComposable get() = LocalHayyaSpacing.current
+    /** The app's current language, for things that aren't string resources (like formatted dates). */
+    val language: Language
+        @Composable @ReadOnlyComposable get() = LocalLanguage.current
 }
 
 /** Applies colors, type, shapes, the texts' language and layout direction (RTL for Arabic) for [language]. */
@@ -56,6 +60,7 @@ fun HayyaTheme(language: Language, content: @Composable () -> Unit) {
             LocalLayoutDirection provides if (rtl) LayoutDirection.Rtl else LayoutDirection.Ltr,
             LocalHayyaColors provides HayyaColors(),
             LocalHayyaSpacing provides HayyaSpacing(),
+            LocalLanguage provides language,
         ) {
             MaterialTheme(
                 colorScheme = HayyaLightColors,

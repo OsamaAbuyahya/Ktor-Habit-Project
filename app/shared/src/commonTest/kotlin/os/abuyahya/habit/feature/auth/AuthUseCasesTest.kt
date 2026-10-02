@@ -10,6 +10,7 @@ import os.abuyahya.habit.feature.auth.domain.SessionState
 import os.abuyahya.habit.feature.auth.domain.usecase.LoginUseCase
 import os.abuyahya.habit.feature.auth.domain.usecase.LogoutUseCase
 import os.abuyahya.habit.feature.auth.domain.usecase.RegisterUseCase
+import os.abuyahya.habit.feature.habits.FakeHabitRepository
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
@@ -63,9 +64,13 @@ class AuthUseCasesTest {
     }
 
     @Test
-    fun logoutEndsSession() {
+    fun logoutEndsSessionAndForgetsHabits() {
+        val habits = FakeHabitRepository(initial = emptyList())
         repository.session.value = SessionState.LoggedIn(UserDto("u1", "Layla", "layla@example.com"))
-        LogoutUseCase(repository)()
+
+        LogoutUseCase(repository, habits)()
+
         assertEquals(SessionState.LoggedOut, repository.session.value)
+        assertEquals(null, habits.habits.value)
     }
 }

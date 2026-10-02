@@ -8,7 +8,6 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import os.abuyahya.habit.feature.auth.domain.SessionState
-import os.abuyahya.habit.feature.auth.domain.usecase.LogoutUseCase
 import os.abuyahya.habit.feature.auth.domain.usecase.ObserveSessionUseCase
 import os.abuyahya.habit.feature.auth.domain.usecase.RestoreSessionUseCase
 import os.abuyahya.habit.feature.settings.domain.usecase.ObserveLanguageUseCase
@@ -22,16 +21,14 @@ data class AppState(
 
 sealed interface AppIntent {
     data object ToggleLanguage : AppIntent
-    data object Logout : AppIntent
 }
 
-/** The app root: which language, and whether to show the logged-out flow or the home screen. */
+/** The app root: which language, and whether to show the logged-out flow or the main tabs. */
 class AppViewModel(
     observeSession: ObserveSessionUseCase,
     observeLanguage: ObserveLanguageUseCase,
     restoreSession: RestoreSessionUseCase,
     private val toggleLanguage: ToggleLanguageUseCase,
-    private val logout: LogoutUseCase,
 ) : ViewModel() {
 
     val state: StateFlow<AppState> = combine(observeLanguage(), observeSession(), ::AppState)
@@ -48,7 +45,6 @@ class AppViewModel(
     fun onIntent(intent: AppIntent) {
         when (intent) {
             AppIntent.ToggleLanguage -> toggleLanguage()
-            AppIntent.Logout -> logout()
         }
     }
 }

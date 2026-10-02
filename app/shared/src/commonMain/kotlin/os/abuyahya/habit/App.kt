@@ -10,11 +10,11 @@ import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.koin.compose.viewmodel.koinViewModel
 import os.abuyahya.habit.feature.auth.domain.SessionState
-import os.abuyahya.habit.feature.home.presentation.HomeScreen
 import os.abuyahya.habit.navigation.AuthNavHost
+import os.abuyahya.habit.navigation.MainNavHost
 import os.abuyahya.habit.ui.theme.HayyaTheme
 
-/** The root: picks the language and shows the logged-out flow or the home screen, based on the session. */
+/** The root: picks the language and shows the logged-out flow or the main tabs, based on the session. */
 @Composable
 fun App(viewModel: AppViewModel = koinViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -26,10 +26,7 @@ fun App(viewModel: AppViewModel = koinViewModel()) {
             SessionState.LoggedOut -> AuthNavHost(
                 onToggleLanguage = { viewModel.onIntent(AppIntent.ToggleLanguage) },
             )
-            is SessionState.LoggedIn -> HomeScreen(
-                user = session.user,
-                onLogout = { viewModel.onIntent(AppIntent.Logout) },
-            )
+            is SessionState.LoggedIn -> MainNavHost()
         }
     }
 }

@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
@@ -15,13 +16,18 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.composed
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import os.abuyahya.habit.ui.theme.HayyaTheme
 import org.jetbrains.compose.resources.stringResource
 import habit_app.app.shared.generated.resources.Res
@@ -54,12 +60,20 @@ fun HayyaScreen(
     }
 }
 
-/** The top row with a back arrow, which points the other way in Arabic. */
+/** The top row with a back arrow (it points the other way in Arabic), and an optional title. */
 @Composable
-fun BackBar(onBack: () -> Unit) {
-    Row(Modifier.heightIn(min = 56.dp).padding(horizontal = 8.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+fun BackBar(onBack: () -> Unit, title: String? = null) {
+    Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = 8.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
         IconButton(onClick = onBack, modifier = Modifier.size(48.dp)) {
             HayyaIconImage(HayyaIcon.ArrowBack, contentDescription = stringResource(Res.string.back), tint = MaterialTheme.colorScheme.onSurface)
         }
+        if (title != null) {
+            Text(title, style = MaterialTheme.typography.titleMedium.copy(fontSize = 18.sp), modifier = Modifier.padding(start = 4.dp))
+        }
     }
+}
+
+/** The design's soft card shadow. Use it with a shape and a surface background. */
+fun Modifier.cardShadow(shape: Shape): Modifier = composed {
+    shadow(18.dp, shape, ambientColor = HayyaTheme.colors.cardShadow, spotColor = HayyaTheme.colors.cardShadow)
 }

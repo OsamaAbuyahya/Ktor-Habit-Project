@@ -53,12 +53,45 @@
     <string name="offline_body">Check your connection and try again.</string>
     <string name="error_generic">Something went wrong. Try again in a moment.</string>
 
-    <!-- Today (placeholder until M2) -->
+    <!-- Today -->
     <string name="today">Today</string>
-    <string name="hello">Hi, %1$s</string>
     <string name="empty_title">No habits yet</string>
     <string name="empty_body">Start with one small thing you want to do every day.</string>
     <string name="create_first_habit">Create your first habit</string>
-    <string name="habits_coming_soon">Creating habits is coming in the next update</string>
     <string name="log_out">Log out</string>
+
+    <!-- Habits (M2) -->
+    <string name="profile">Profile</string>
+    <string name="new_habit">New habit</string>
+    <string name="edit_habit">Edit habit</string>
+    <string name="reminder_at">Every day at %1$s</string>
+    <string name="load_error">Couldn’t load your habits</string>
+    <string name="error_calm">Your streaks are safe. We’ll load them as soon as you’re back online.</string>
+    <string name="habit_name">Habit name</string>
+    <string name="habit_name_placeholder">e.g. Read 10 pages</string>
+    <string name="error_habit_name_empty">Give your habit a name.</string>
+    <string name="icon">Icon</string>
+    <string name="color">Color</string>
+    <string name="reminder">Reminder</string>
+    <string name="reminder_sub">We’ll nudge you once a day</string>
+    <string name="save_habit">Save habit</string>
+    <string name="delete_habit">Delete habit</string>
+    <string name="delete_habit_question">Delete this habit?</string>
+    <string name="delete_habit_body">Its streak history will be removed. Your groups stay as they are.</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete">Delete</string>
+    <string name="ok">OK</string>
+    <string name="habit_preview">Your habit</string>
+    <string name="habit_saved">Habit saved</string>
+    <string name="habit_deleted">Habit deleted</string>
+    <string name="color_tangerine">Tangerine</string>
+    <string name="color_teal">Teal</string>
+    <string name="color_blue">Blue</string>
+    <string name="color_violet">Violet</string>
+    <string name="color_pink">Pink</string>
+    <string name="color_amber">Amber</string>
+    <string name="preferences">Preferences</string>
+    <string name="language">Language</string>
+    <string name="account">Account</string>
+    <string name="app_version">Hayya %1$s</string>
 </resources>

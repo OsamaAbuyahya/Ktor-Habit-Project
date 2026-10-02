@@ -1,4 +1,4 @@
-package os.abuyahya.habit.feature.home.presentation.components
+package os.abuyahya.habit.feature.habits.presentation.today.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -30,7 +30,7 @@ import habit_app.app.shared.generated.resources.empty_title
 
 /** The design's "No habits yet" state: a tilted 🌱 tile, a short message, and one action. */
 @Composable
-fun HomeEmptyState(onCreateHabit: () -> Unit, modifier: Modifier = Modifier) {
+fun TodayEmptyState(onCreateHabit: () -> Unit, modifier: Modifier = Modifier) {
     Column(
         modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 40.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -64,8 +64,8 @@ fun HomeEmptyState(onCreateHabit: () -> Unit, modifier: Modifier = Modifier) {
 
 @Preview
 @Composable
-private fun HomeEmptyStatePreview() = HayyaPreview { HomeEmptyState(onCreateHabit = {}) }
+private fun TodayEmptyStatePreview() = HayyaPreview { TodayEmptyState(onCreateHabit = {}) }
 
 @Preview
 @Composable
-private fun HomeEmptyStateArabicPreview() = HayyaPreview(Language.AR) { HomeEmptyState(onCreateHabit = {}) }
+private fun TodayEmptyStateArabicPreview() = HayyaPreview(Language.AR) { TodayEmptyState(onCreateHabit = {}) }

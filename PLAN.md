@@ -101,7 +101,11 @@ A habit app with small-group accountability: you and a few friends do a challeng
 - [x] Authorization: every query is limited to the caller's habits; another user's habit returns 404
 - [x] `habits/` feature in `api` / `domain` / `data`
 - [x] Tests: CRUD, validation, "user A cannot see or change user B's habit", service unit tests
-- [ ] App: "My habits" screen, plus create and edit screens
+- [x] App: Today screen (habit list, empty, loading and error states)
+- [x] App: create and edit habit (name, icon, color, reminder time), delete with confirmation
+- [x] App: Profile screen (name, email, language, log out) and bottom navigation (Today + Profile)
+- [x] App tests: repository, use cases, Today, form and Profile ViewModels (Android and iOS)
+- [ ] Try it on the Android emulator and the iOS simulator
 
 ## M3: Check-ins and streaks
 

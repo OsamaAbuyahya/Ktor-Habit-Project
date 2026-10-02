@@ -14,3 +14,8 @@ class ToggleLanguageUseCase(private val repository: LanguageRepository) {
         repository.set(if (repository.language.value == Language.AR) Language.EN else Language.AR)
     }
 }
+
+/** The Profile screen's language choice. */
+class SetLanguageUseCase(private val repository: LanguageRepository) {
+    operator fun invoke(language: Language) = repository.set(language)
+}

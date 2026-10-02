@@ -53,12 +53,45 @@
     <string name="offline_body">تحقق من اتصالك وحاول مجددًا.</string>
     <string name="error_generic">حدث خطأ ما. حاول مجددًا بعد قليل.</string>
 
-    <!-- Today (placeholder until M2) -->
+    <!-- Today -->
     <string name="today">اليوم</string>
-    <string name="hello">أهلاً، %1$s</string>
     <string name="empty_title">لا توجد عادات بعد</string>
     <string name="empty_body">ابدأ بشيء صغير تريد فعله كل يوم.</string>
     <string name="create_first_habit">أنشئ عادتك الأولى</string>
-    <string name="habits_coming_soon">إنشاء العادات قادم في التحديث القادم</string>
     <string name="log_out">تسجيل الخروج</string>
+
+    <!-- Habits (M2) -->
+    <string name="profile">حسابي</string>
+    <string name="new_habit">عادة جديدة</string>
+    <string name="edit_habit">تعديل العادة</string>
+    <string name="reminder_at">كل يوم الساعة %1$s</string>
+    <string name="load_error">تعذّر تحميل عاداتك</string>
+    <string name="error_calm">سلاسلك محفوظة. سنحمّلها فور عودة الاتصال.</string>
+    <string name="habit_name">اسم العادة</string>
+    <string name="habit_name_placeholder">مثال: قراءة 10 صفحات</string>
+    <string name="error_habit_name_empty">اكتب اسمًا للعادة.</string>
+    <string name="icon">الأيقونة</string>
+    <string name="color">اللون</string>
+    <string name="reminder">التذكير</string>
+    <string name="reminder_sub">سنذكّرك مرة واحدة يوميًا</string>
+    <string name="save_habit">حفظ العادة</string>
+    <string name="delete_habit">حذف العادة</string>
+    <string name="delete_habit_question">حذف هذه العادة؟</string>
+    <string name="delete_habit_body">سيُحذف سجل السلسلة الخاص بها. تبقى مجموعاتك كما هي.</string>
+    <string name="cancel">إلغاء</string>
+    <string name="delete">حذف</string>
+    <string name="ok">حسنًا</string>
+    <string name="habit_preview">عادتك</string>
+    <string name="habit_saved">تم حفظ العادة</string>
+    <string name="habit_deleted">تم حذف العادة</string>
+    <string name="color_tangerine">برتقالي</string>
+    <string name="color_teal">فيروزي</string>
+    <string name="color_blue">أزرق</string>
+    <string name="color_violet">بنفسجي</string>
+    <string name="color_pink">وردي</string>
+    <string name="color_amber">كهرماني</string>
+    <string name="preferences">التفضيلات</string>
+    <string name="language">اللغة</string>
+    <string name="account">الحساب</string>
+    <string name="app_version">هيّا %1$s</string>
 </resources>

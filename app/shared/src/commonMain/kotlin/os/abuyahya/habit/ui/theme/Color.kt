@@ -46,4 +46,11 @@ data class HayyaColors(
         Color(0xFFFFE7DC), Color(0xFFDBF2EC), Color(0xFFDCEBFB),
         Color(0xFFEAE4FC), Color(0xFFFFE0EC), Color(0xFFFFF1D2),
     ),
+    /** The strong version of each habit color, for the color picker. Same order as [habitTiles]. */
+    val habitSwatches: List<Color> = listOf(
+        Color(0xFFE0622F), Color(0xFF1E9C8A), Color(0xFF2A6FDB),
+        Color(0xFF7B5CE0), Color(0xFFD8467E), Color(0xFFC98A00),
+    ),
+    /** Soft card shadow color (design: 0 4 18, 7%). */
+    val cardShadow: Color = Color(0x12143250),
 )

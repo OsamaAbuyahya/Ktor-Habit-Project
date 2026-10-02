@@ -5,6 +5,7 @@ import org.koin.core.KoinApplication
 import org.koin.core.context.startKoin
 import org.koin.core.module.Module
 import org.koin.core.module.dsl.factoryOf
+import org.koin.core.module.dsl.viewModel
 import org.koin.core.module.dsl.viewModelOf
 import org.koin.core.qualifier.named
 import org.koin.dsl.KoinAppDeclaration
@@ -22,9 +23,21 @@ import os.abuyahya.habit.feature.auth.domain.usecase.LogoutUseCase
 import os.abuyahya.habit.feature.auth.domain.usecase.ObserveSessionUseCase
 import os.abuyahya.habit.feature.auth.domain.usecase.RegisterUseCase
 import os.abuyahya.habit.feature.auth.domain.usecase.RestoreSessionUseCase
+import os.abuyahya.habit.feature.habits.data.HabitApi
+import os.abuyahya.habit.feature.habits.data.HabitRepositoryImpl
+import os.abuyahya.habit.feature.habits.domain.HabitRepository
+import os.abuyahya.habit.feature.habits.domain.usecase.DeleteHabitUseCase
+import os.abuyahya.habit.feature.habits.domain.usecase.GetHabitUseCase
+import os.abuyahya.habit.feature.habits.domain.usecase.ObserveHabitsUseCase
+import os.abuyahya.habit.feature.habits.domain.usecase.RefreshHabitsUseCase
+import os.abuyahya.habit.feature.habits.domain.usecase.SaveHabitUseCase
+import os.abuyahya.habit.feature.habits.presentation.form.HabitFormViewModel
+import os.abuyahya.habit.feature.habits.presentation.today.TodayViewModel
+import os.abuyahya.habit.feature.profile.presentation.ProfileViewModel
 import os.abuyahya.habit.feature.settings.data.LanguageRepositoryImpl
 import os.abuyahya.habit.feature.settings.domain.LanguageRepository
 import os.abuyahya.habit.feature.settings.domain.usecase.ObserveLanguageUseCase
+import os.abuyahya.habit.feature.settings.domain.usecase.SetLanguageUseCase
 import os.abuyahya.habit.feature.settings.domain.usecase.ToggleLanguageUseCase
 import os.abuyahya.habit.feature.auth.presentation.login.LoginViewModel
 import os.abuyahya.habit.feature.auth.presentation.signup.SignUpViewModel
@@ -50,10 +63,12 @@ val appModule = module {
         createHttpClient(get<HttpClientEngine>(), defaultBaseUrl, tokenProvider = { sessionStore.token })
     }
     single { AuthApi(get()) }
+    single { HabitApi(get()) }
 
     // Repositories
     single<AuthRepository> { AuthRepositoryImpl(get(), get()) }
     single<LanguageRepository> { LanguageRepositoryImpl(get(Stores.Plain), get(named("deviceLanguage"))) }
+    single<HabitRepository> { HabitRepositoryImpl(get()) }
 
     // Use cases: the only thing ViewModels talk to
     factoryOf(::RegisterUseCase)
@@ -63,11 +78,21 @@ val appModule = module {
     factoryOf(::RestoreSessionUseCase)
     factoryOf(::ObserveLanguageUseCase)
     factoryOf(::ToggleLanguageUseCase)
+    factoryOf(::SetLanguageUseCase)
+    factoryOf(::ObserveHabitsUseCase)
+    factoryOf(::RefreshHabitsUseCase)
+    factoryOf(::GetHabitUseCase)
+    factoryOf(::SaveHabitUseCase)
+    factoryOf(::DeleteHabitUseCase)
 
     // ViewModels
     viewModelOf(::AppViewModel)
     viewModelOf(::SignUpViewModel)
     viewModelOf(::LoginViewModel)
+    viewModelOf(::TodayViewModel)
+    viewModelOf(::ProfileViewModel)
+    // The habit id (or null for a new habit) is passed in from the screen.
+    viewModel { params -> HabitFormViewModel(params.getOrNull(), get(), get(), get(), get()) }
 }
 
 fun initKoin(config: KoinAppDeclaration = {}): KoinApplication = startKoin {

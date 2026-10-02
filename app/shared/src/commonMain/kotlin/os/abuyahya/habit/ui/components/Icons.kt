@@ -25,6 +25,15 @@ enum class HayyaIcon(val resource: DrawableResource, val mirrorsInRtl: Boolean =
     Visibility(Res.drawable.ic_visibility),
     VisibilityOff(Res.drawable.ic_visibility_off),
     WifiOff(Res.drawable.ic_wifi_off),
+    Add(Res.drawable.ic_add),
+    Schedule(Res.drawable.ic_schedule),
+    Delete(Res.drawable.ic_delete),
+    Refresh(Res.drawable.ic_refresh),
+    CloudOff(Res.drawable.ic_cloud_off),
+    TodayTab(Res.drawable.ic_check_circle),
+    TodayTabSelected(Res.drawable.ic_check_circle_fill),
+    ProfileTab(Res.drawable.ic_person),
+    ProfileTabSelected(Res.drawable.ic_person_fill),
 }
 
 
