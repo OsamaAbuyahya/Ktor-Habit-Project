@@ -105,7 +105,7 @@ A habit app with small-group accountability: you and a few friends do a challeng
 - [x] App: create and edit habit (name, icon, color, reminder time), delete with confirmation
 - [x] App: Profile screen (name, email, language, log out) and bottom navigation (Today + Profile)
 - [x] App tests: repository, use cases, Today, form and Profile ViewModels (Android and iOS)
-- [ ] Try it on the Android emulator and the iOS simulator
+- [x] Tried on the Android emulator and the iOS simulator
 
 ## M3: Check-ins and streaks
 
