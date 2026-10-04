@@ -16,6 +16,12 @@ interface HabitRepository {
     suspend fun update(id: String, input: HabitInput): HabitResult<Habit>
     suspend fun delete(id: String): HabitResult<Unit>
 
+    /** Checks in for today. Returns the habit with its new streak. Safe to repeat. */
+    suspend fun checkIn(id: String): HabitResult<Habit>
+
+    /** Removes today's check-in. Returns the habit with its new streak. Safe to repeat. */
+    suspend fun undoCheckIn(id: String): HabitResult<Habit>
+
     /** Forgets everything, for example on logout, so the next user never sees these habits. */
     fun clear()
 }

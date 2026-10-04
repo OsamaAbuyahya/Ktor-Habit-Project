@@ -114,7 +114,9 @@ A habit app with small-group accountability: you and a few friends do a challeng
 - [x] Streak logic: current and best streak
 - [x] Time zones: the app sends `X-Time-Zone`; the server saves the user's local date
 - [x] Tests for streak edge cases: a missed day, a time zone change, midnight
-- [ ] App: check-in button and streak display
+- [x] App: check-in button (pop animation, undo), 🔥 streaks, summary and "All done" cards
+- [x] App: sends the phone's time zone with every request; refreshes when coming back to the app
+- [x] Tried on device
 
 ## M4: Groups
 

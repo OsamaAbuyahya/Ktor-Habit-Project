@@ -34,6 +34,8 @@ enum class HayyaIcon(val resource: DrawableResource, val mirrorsInRtl: Boolean =
     TodayTabSelected(Res.drawable.ic_check_circle_fill),
     ProfileTab(Res.drawable.ic_person),
     ProfileTabSelected(Res.drawable.ic_person_fill),
+    CheckCircleFilled(Res.drawable.ic_check_circle_fill),
+    RadioUnchecked(Res.drawable.ic_radio_unchecked),
 }
 
 

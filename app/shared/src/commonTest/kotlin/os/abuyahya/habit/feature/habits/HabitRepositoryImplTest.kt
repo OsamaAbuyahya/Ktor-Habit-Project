@@ -13,6 +13,7 @@ import kotlinx.coroutines.test.runTest
 import kotlinx.io.IOException
 import kotlinx.serialization.builtins.ListSerializer
 import os.abuyahya.habit.api.ApiError
+import os.abuyahya.habit.api.ApiHeaders
 import os.abuyahya.habit.api.ApiRoutes
 import os.abuyahya.habit.api.ErrorCodes
 import os.abuyahya.habit.api.HabitDto
@@ -122,6 +123,45 @@ class HabitRepositoryImplTest {
         repo.update("h1", HabitInput("Read", "📖", 2, null))
 
         assertEquals(listOf("GET ${ApiRoutes.habit("h1")}", "PUT ${ApiRoutes.habit("h1")}"), paths)
+    }
+
+    @Test
+    fun checkInUpdatesStreakInTheSharedList() = runTest {
+        val checkedIn = read.copy(doneToday = true, currentStreak = 4, bestStreak = 4)
+        val repo = repository { request ->
+            when {
+                request.url.encodedPath == ApiRoutes.habitCheckins("h1") -> ok(one(checkedIn), HttpStatusCode.Created)
+                else -> ok(list(read, run))
+            }
+        }
+        repo.refresh()
+
+        repo.checkIn("h1")
+
+        val habit = repo.habits.value!!.first { it.id == "h1" }
+        assertEquals(true, habit.doneToday)
+        assertEquals(4, habit.currentStreak)
+    }
+
+    @Test
+    fun undoCallsTodaysCheckInRoute() = runTest {
+        val paths = mutableListOf<String>()
+        val repo = repository { request -> paths += "${request.method.value} ${request.url.encodedPath}"; ok(one(read)) }
+
+        repo.undoCheckIn("h1")
+
+        assertEquals(listOf("DELETE ${ApiRoutes.habitCheckinToday("h1")}"), paths)
+    }
+
+    @Test
+    fun everyRequestSendsThePhonesTimeZone() = runTest {
+        val zones = mutableListOf<String?>()
+        val engine = MockEngine { request -> zones += request.headers[ApiHeaders.TIME_ZONE]; ok(list(read)) }
+        val client = createHttpClient(engine, "http://test", tokenProvider = { "token" }, timeZoneProvider = { "Asia/Amman" })
+
+        HabitRepositoryImpl(HabitApi(client)).refresh()
+
+        assertEquals(listOf<String?>("Asia/Amman"), zones)
     }
 
     @Test

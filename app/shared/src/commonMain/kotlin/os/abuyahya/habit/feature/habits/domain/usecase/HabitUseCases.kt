@@ -52,6 +52,25 @@ class DeleteHabitUseCase(
     suspend operator fun invoke(id: String): HabitResult<Unit> = repository.delete(id).logoutIfUnauthorized(logout)
 }
 
+/** Today's check-in: checks in if not done yet, undoes it if already done (tapping the button again). */
+class ToggleCheckInUseCase(
+    private val repository: HabitRepository,
+    private val logout: LogoutUseCase,
+) {
+    suspend operator fun invoke(habit: Habit): HabitResult<Habit> {
+        val result = if (habit.doneToday) repository.undoCheckIn(habit.id) else repository.checkIn(habit.id)
+        return result.logoutIfUnauthorized(logout)
+    }
+}
+
+/** The snackbar's Undo: removes today's check-in. */
+class UndoCheckInUseCase(
+    private val repository: HabitRepository,
+    private val logout: LogoutUseCase,
+) {
+    suspend operator fun invoke(id: String): HabitResult<Habit> = repository.undoCheckIn(id).logoutIfUnauthorized(logout)
+}
+
 private fun <T> HabitResult<T>.logoutIfUnauthorized(logout: LogoutUseCase): HabitResult<T> = also {
     if (it is HabitResult.Failure && it.error == HabitError.Unauthorized) logout()
 }

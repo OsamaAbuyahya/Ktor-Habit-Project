@@ -68,6 +68,7 @@ kotlin {
             implementation(libs.koin.composeViewmodel)
             implementation(libs.multiplatformSettings)
             implementation(libs.kermit)
+            implementation(libs.kotlinx.datetime)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)

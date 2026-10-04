@@ -10,6 +10,11 @@ data class Habit(
     val color: Int,
     /** Local time of day, "HH:mm", or null for no reminder. */
     val reminderTime: String?,
+    /** Checked in on the user's today. */
+    val doneToday: Boolean = false,
+    /** Days in a row up to today (or yesterday, if today isn't done yet). */
+    val currentStreak: Int = 0,
+    val bestStreak: Int = 0,
 )
 
 /** What the user fills in on the habit form. */

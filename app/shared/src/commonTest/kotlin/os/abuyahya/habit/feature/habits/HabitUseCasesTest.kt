@@ -7,11 +7,13 @@ import os.abuyahya.habit.api.UserDto
 import os.abuyahya.habit.feature.auth.FakeAuthRepository
 import os.abuyahya.habit.feature.auth.domain.SessionState
 import os.abuyahya.habit.feature.auth.domain.usecase.LogoutUseCase
+import os.abuyahya.habit.feature.habits.domain.Habit
 import os.abuyahya.habit.feature.habits.domain.HabitError
 import os.abuyahya.habit.feature.habits.domain.HabitInput
 import os.abuyahya.habit.feature.habits.domain.HabitResult
 import os.abuyahya.habit.feature.habits.domain.usecase.RefreshHabitsUseCase
 import os.abuyahya.habit.feature.habits.domain.usecase.SaveHabitUseCase
+import os.abuyahya.habit.feature.habits.domain.usecase.ToggleCheckInUseCase
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
@@ -49,6 +51,18 @@ class HabitUseCasesTest {
     fun saveWithIdUpdates() = runTest {
         SaveHabitUseCase(habits, logout)(id = "h1", HabitInput("Read", "📖", 2, "21:00"))
         assertEquals(listOf("update:h1"), habits.calls)
+    }
+
+    @Test
+    fun toggleChecksInOrUndoesDependingOnToday() = runTest {
+        val notDone = Habit("h1", "Read", "📖", 2, null, doneToday = false)
+        habits.server += notDone
+        val toggle = ToggleCheckInUseCase(habits, logout)
+
+        toggle(notDone)
+        toggle(notDone.copy(doneToday = true))
+
+        assertEquals(listOf("checkIn:h1", "undo:h1"), habits.calls)
     }
 
     @Test

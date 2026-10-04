@@ -57,6 +57,24 @@ class FakeHabitRepository(initial: List<Habit>? = null) : HabitRepository {
         Unit
     }.also { calls += "delete:$id" }
 
+    override suspend fun checkIn(id: String): HabitResult<Habit> = setDone(id, done = true).also { calls += "checkIn:$id" }
+
+    override suspend fun undoCheckIn(id: String): HabitResult<Habit> = setDone(id, done = false).also { calls += "undo:$id" }
+
+    private suspend fun setDone(id: String, done: Boolean): HabitResult<Habit> {
+        val result = answer {
+            val habit = server.firstOrNull { it.id == id } ?: return@answer null
+            val streak = if (done == habit.doneToday) habit.currentStreak else habit.currentStreak + if (done) 1 else -1
+            habit.copy(doneToday = done, currentStreak = streak).also { updated ->
+                server.indices.filter { server[it].id == id }.forEach { server[it] = updated }
+                habits.value = habits.value?.map { if (it.id == id) updated else it }
+            }
+        }
+        if (result is HabitResult.Success && result.value == null) return HabitResult.Failure(HabitError.NotFound)
+        @Suppress("UNCHECKED_CAST")
+        return result as HabitResult<Habit>
+    }
+
     override fun clear() {
         habits.value = null
         calls += "clear"

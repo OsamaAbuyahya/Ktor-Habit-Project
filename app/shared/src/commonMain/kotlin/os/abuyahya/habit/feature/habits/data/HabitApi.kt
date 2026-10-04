@@ -21,4 +21,6 @@ class HabitApi(private val client: HttpClient) {
     suspend fun update(id: String, request: HabitRequest): ApiResult<HabitDto> =
         apiCall { client.put(ApiRoutes.habit(id)) { setBody(request) } }
     suspend fun delete(id: String): ApiResult<Unit> = apiCall { client.delete(ApiRoutes.habit(id)) }
+    suspend fun checkIn(id: String): ApiResult<HabitDto> = apiCall { client.post(ApiRoutes.habitCheckins(id)) }
+    suspend fun undoCheckIn(id: String): ApiResult<HabitDto> = apiCall { client.delete(ApiRoutes.habitCheckinToday(id)) }
 }

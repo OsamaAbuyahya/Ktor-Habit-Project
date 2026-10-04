@@ -30,9 +30,17 @@ class HabitRepositoryImpl(private val api: HabitApi) : HabitRepository {
     }
 
     override suspend fun update(id: String, input: HabitInput): HabitResult<Habit> =
-        api.update(id, input.toRequest()).map { dto ->
-            dto.toDomain().also { habit -> _habits.update { list -> list?.map { if (it.id == id) habit else it } } }
-        }
+        api.update(id, input.toRequest()).map { it.toDomain().also(::replaceInList) }
+
+    override suspend fun checkIn(id: String): HabitResult<Habit> =
+        api.checkIn(id).map { it.toDomain().also(::replaceInList) }
+
+    override suspend fun undoCheckIn(id: String): HabitResult<Habit> =
+        api.undoCheckIn(id).map { it.toDomain().also(::replaceInList) }
+
+    private fun replaceInList(habit: Habit) {
+        _habits.update { list -> list?.map { if (it.id == habit.id) habit else it } }
+    }
 
     override suspend fun delete(id: String): HabitResult<Unit> {
         val result = api.delete(id).map { }
@@ -61,6 +69,15 @@ class HabitRepositoryImpl(private val api: HabitApi) : HabitRepository {
     }
 }
 
-private fun HabitDto.toDomain() = Habit(id = id, name = name, emoji = emoji, color = color, reminderTime = reminderTime)
+private fun HabitDto.toDomain() = Habit(
+    id = id,
+    name = name,
+    emoji = emoji,
+    color = color,
+    reminderTime = reminderTime,
+    doneToday = doneToday,
+    currentStreak = currentStreak,
+    bestStreak = bestStreak,
+)
 
 private fun HabitInput.toRequest() = HabitRequest(name = name, emoji = emoji, color = color, reminderTime = reminderTime)

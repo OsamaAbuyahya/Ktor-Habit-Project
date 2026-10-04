@@ -94,4 +94,33 @@
     <string name="language">اللغة</string>
     <string name="account">الحساب</string>
     <string name="app_version">هيّا %1$s</string>
+    <!-- Check-ins (M3) -->
+    <string name="done_of_today">أنجزت %1$d من %2$d اليوم</string>
+    <string name="start_nudge">يوم جديد. ابدأ بالأسهل.</string>
+    <!-- Arabic has 6 plural forms: 1, 2, 3–10, 11–99, and 100+ use different words. -->
+    <plurals name="to_go">
+        <item quantity="zero">لم يبقَ شيء.</item>
+        <item quantity="one">بقيت عادة واحدة فقط.</item>
+        <item quantity="two">بقيت عادتان. نقرة لكل واحدة.</item>
+        <item quantity="few">بقيت %1$d عادات. نقرة لكل واحدة.</item>
+        <item quantity="many">بقيت %1$d عادة. نقرة لكل واحدة.</item>
+        <item quantity="other">بقيت %1$d عادة. نقرة لكل واحدة.</item>
+    </plurals>
+    <string name="all_done_title">أنجزت كل شيء اليوم! 🎉</string>
+    <string name="all_done_body">سجّلت جميع عاداتك. نراك غدًا.</string>
+    <string name="status_done">تم</string>
+    <string name="status_not_yet">لم تُسجَّل بعد</string>
+    <string name="fresh_start">يوم جديد، بداية جديدة</string>
+    <string name="check_in_habit">تسجيل: %1$s</string>
+    <string name="undo_check_in_habit">إلغاء التسجيل: %1$s</string>
+    <string name="first_check_in">أول تسجيل! اليوم الأول 🔥</string>
+    <plurals name="streak_message">
+        <item quantity="zero">رائع! %1$d يوم متتالٍ 🔥</item>
+        <item quantity="one">رائع! يوم واحد متتالٍ 🔥</item>
+        <item quantity="two">رائع! يومان متتاليان 🔥</item>
+        <item quantity="few">رائع! %1$d أيام متتالية 🔥</item>
+        <item quantity="many">رائع! %1$d يومًا متتاليًا 🔥</item>
+        <item quantity="other">رائع! %1$d يوم متتالٍ 🔥</item>
+    </plurals>
+    <string name="undo">تراجع</string>
 </resources>

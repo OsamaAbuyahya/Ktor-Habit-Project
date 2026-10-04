@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -35,6 +36,7 @@ import os.abuyahya.habit.feature.habits.presentation.today.TodayRoute
 import os.abuyahya.habit.feature.profile.presentation.ProfileRoute
 import os.abuyahya.habit.ui.components.HayyaNavBar
 import os.abuyahya.habit.ui.components.HayyaSnackbar
+import os.abuyahya.habit.ui.components.LocalAppSnackbarHostState
 import os.abuyahya.habit.ui.components.NavTab
 
 @Serializable private data object TodayDestination
@@ -69,6 +71,8 @@ fun MainNavHost() {
     }
 
     Box(Modifier.fillMaxSize()) {
+        // Every tab can show messages in this one snackbar, above the nav bar.
+        CompositionLocalProvider(LocalAppSnackbarHostState provides snackbarHostState) {
         NavHost(navController, startDestination = TodayDestination) {
             composable<TodayDestination> {
                 TodayRoute(
@@ -92,6 +96,7 @@ fun MainNavHost() {
                     onError = { showMessage(errorText) },
                 )
             }
+        }
         }
 
         val bottomInsets = Modifier.align(Alignment.BottomCenter).windowInsetsPadding(WindowInsets.navigationBars)

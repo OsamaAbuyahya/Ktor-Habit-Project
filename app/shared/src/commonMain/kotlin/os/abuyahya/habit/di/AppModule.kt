@@ -31,6 +31,8 @@ import os.abuyahya.habit.feature.habits.domain.usecase.GetHabitUseCase
 import os.abuyahya.habit.feature.habits.domain.usecase.ObserveHabitsUseCase
 import os.abuyahya.habit.feature.habits.domain.usecase.RefreshHabitsUseCase
 import os.abuyahya.habit.feature.habits.domain.usecase.SaveHabitUseCase
+import os.abuyahya.habit.feature.habits.domain.usecase.ToggleCheckInUseCase
+import os.abuyahya.habit.feature.habits.domain.usecase.UndoCheckInUseCase
 import os.abuyahya.habit.feature.habits.presentation.form.HabitFormViewModel
 import os.abuyahya.habit.feature.habits.presentation.today.TodayViewModel
 import os.abuyahya.habit.feature.profile.presentation.ProfileViewModel
@@ -84,6 +86,8 @@ val appModule = module {
     factoryOf(::GetHabitUseCase)
     factoryOf(::SaveHabitUseCase)
     factoryOf(::DeleteHabitUseCase)
+    factoryOf(::ToggleCheckInUseCase)
+    factoryOf(::UndoCheckInUseCase)
 
     // ViewModels
     viewModelOf(::AppViewModel)
