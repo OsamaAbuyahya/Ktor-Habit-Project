@@ -8,6 +8,11 @@ import kotlinx.serialization.Serializable
  * @param color index into the design's habit colors (0 = Tangerine … 5 = Amber), see `HabitRules.COLOR_COUNT`
  * @param reminderTime the user's local time of day, "HH:mm" (24h), or null for no reminder
  * @param createdAt UTC, ISO-8601
+ * @param doneToday checked in on the user's "today" (see `ApiHeaders.TIME_ZONE`)
+ * @param currentStreak days in a row up to today, or up to yesterday if today isn't done yet
+ * @param bestStreak the longest run ever
+ *
+ * The three progress fields have defaults, so an app can still read a response from an older server.
  */
 @Serializable
 data class HabitDto(
@@ -17,6 +22,9 @@ data class HabitDto(
     val color: Int,
     val reminderTime: String?,
     val createdAt: String,
+    val doneToday: Boolean = false,
+    val currentStreak: Int = 0,
+    val bestStreak: Int = 0,
 )
 
 /** Body of `POST /habits` (create) and `PUT /habits/{id}` (replace every field). */

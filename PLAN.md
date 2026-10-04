@@ -109,11 +109,11 @@ A habit app with small-group accountability: you and a few friends do a challeng
 
 ## M3: Check-ins and streaks
 
-- [ ] `checkins` table, with one check-in per habit per day enforced by the database
-- [ ] `POST /habits/{id}/checkins`
-- [ ] Streak logic: current and best streak
-- [ ] Time zones: decide what "today" means for each user
-- [ ] Tests for streak edge cases: a missed day, a time zone change, midnight
+- [x] `checkins` table, with one check-in per habit per day enforced by the database
+- [x] `POST /habits/{id}/checkins` and `DELETE /habits/{id}/checkins/today` (idempotent)
+- [x] Streak logic: current and best streak
+- [x] Time zones: the app sends `X-Time-Zone`; the server saves the user's local date
+- [x] Tests for streak edge cases: a missed day, a time zone change, midnight
 - [ ] App: check-in button and streak display
 
 ## M4: Groups

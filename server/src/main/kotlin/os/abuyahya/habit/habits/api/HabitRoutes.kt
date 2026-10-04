@@ -10,12 +10,13 @@ import os.abuyahya.habit.api.HabitRequest
 import os.abuyahya.habit.habits.domain.HabitNotFoundException
 import os.abuyahya.habit.habits.domain.HabitService
 import os.abuyahya.habit.security.userId
+import os.abuyahya.habit.time.timeZone
 import java.util.UUID
 
 /** Must be placed inside `authenticate(JWT_AUTH) { }`: every route works on the caller's own habits. */
 fun Route.habitRoutes(habitService: HabitService) {
     get(ApiRoutes.HABITS) {
-        call.respond(habitService.list(call.userId()).map { it.toDto() })
+        call.respond(habitService.list(call.userId(), call.timeZone()).map { it.toDto() })
     }
 
     post(ApiRoutes.HABITS) {
@@ -24,17 +25,29 @@ fun Route.habitRoutes(habitService: HabitService) {
     }
 
     get(ApiRoutes.HABIT) {
-        call.respond(habitService.get(call.userId(), call.habitId()).toDto())
+        call.respond(habitService.get(call.userId(), call.habitId(), call.timeZone()).toDto())
     }
 
     put(ApiRoutes.HABIT) {
         val request = call.receive<HabitRequest>()
-        call.respond(habitService.update(call.userId(), call.habitId(), request).toDto())
+        call.respond(habitService.update(call.userId(), call.habitId(), request, call.timeZone()).toDto())
     }
 
     delete(ApiRoutes.HABIT) {
         habitService.delete(call.userId(), call.habitId())
         call.respond(HttpStatusCode.NoContent)
+    }
+
+    // Check-ins. Both return the habit with its new progress, so the app can update the card and streak.
+
+    post(ApiRoutes.HABIT_CHECKINS) {
+        val result = habitService.checkIn(call.userId(), call.habitId(), call.timeZone())
+        // 201 the first time; 200 if today was already checked in (nothing new was created).
+        call.respond(if (result.created) HttpStatusCode.Created else HttpStatusCode.OK, result.habit.toDto())
+    }
+
+    delete(ApiRoutes.HABIT_CHECKIN_TODAY) {
+        call.respond(habitService.undoCheckIn(call.userId(), call.habitId(), call.timeZone()).toDto())
     }
 }
 

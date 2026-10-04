@@ -14,4 +14,20 @@ object ApiRoutes {
     /** Server route pattern; the app uses [habit]. */
     const val HABIT = "$V1/habits/{id}"
     fun habit(id: String) = "$HABITS/$id"
+
+    /** POST: check in for today. */
+    const val HABIT_CHECKINS = "$V1/habits/{id}/checkins"
+    fun habitCheckins(id: String) = "$HABITS/$id/checkins"
+
+    /** DELETE: undo today's check-in. */
+    const val HABIT_CHECKIN_TODAY = "$V1/habits/{id}/checkins/today"
+    fun habitCheckinToday(id: String) = "$HABITS/$id/checkins/today"
+}
+
+object ApiHeaders {
+    /**
+     * The phone's time zone, as an IANA id like "Asia/Amman". The server uses it to know the user's "today".
+     * Missing or unknown values count as UTC.
+     */
+    const val TIME_ZONE = "X-Time-Zone"
 }

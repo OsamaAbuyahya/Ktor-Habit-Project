@@ -12,6 +12,7 @@ import io.ktor.serialization.kotlinx.json.*
 import io.ktor.server.config.*
 import io.ktor.server.testing.*
 import org.testcontainers.postgresql.PostgreSQLContainer
+import java.time.Clock
 import java.util.UUID
 
 /** One PostgreSQL container shared by all tests, started on first use. */
@@ -30,10 +31,16 @@ private fun testConfig() = MapApplicationConfig(
     "jwt.expiresInDays" to "30",
 )
 
-/** Starts the real application against the test database, with a JSON client. */
-fun testApp(block: suspend ApplicationTestBuilder.(client: HttpClient) -> Unit) = testApplication {
+/**
+ * Starts the real application against the test database, with a JSON client.
+ * Pass a fixed [clock] to control "now" (for midnight and time zone tests).
+ */
+fun testApp(
+    clock: Clock = Clock.systemUTC(),
+    block: suspend ApplicationTestBuilder.(client: HttpClient) -> Unit,
+) = testApplication {
     environment { config = testConfig() }
-    application { module() }
+    application { module(clock) }
     val client = createClient {
         install(ContentNegotiation) { json() }
     }

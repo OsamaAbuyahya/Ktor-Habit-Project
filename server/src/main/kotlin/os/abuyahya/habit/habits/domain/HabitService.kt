@@ -3,24 +3,75 @@ package os.abuyahya.habit.habits.domain
 import os.abuyahya.habit.api.HabitRequest
 import os.abuyahya.habit.errors.ValidationException
 import os.abuyahya.habit.validation.HabitRules
+import java.time.Clock
+import java.time.LocalDate
 import java.time.LocalTime
+import java.time.ZoneId
 import java.util.UUID
 
-class HabitService(private val habits: HabitRepository) {
+/** A habit and how it's going today. */
+data class HabitWithProgress(val habit: Habit, val progress: HabitProgress)
 
-    suspend fun list(userId: UUID): List<Habit> = habits.listFor(userId)
+/** The result of a check-in: [created] is false when today was already checked in. */
+data class CheckInResult(val created: Boolean, val habit: HabitWithProgress)
 
-    suspend fun get(userId: UUID, habitId: UUID): Habit =
-        habits.find(userId, habitId) ?: throw HabitNotFoundException()
+/**
+ * @param clock the current time. Tests pass a fixed clock, so they can test midnight, time zones and missed days.
+ *
+ * Methods that depend on "today" take the user's [ZoneId]: 23:30 in Amman and 23:30 in New York are different dates in UTC.
+ */
+class HabitService(
+    private val habits: HabitRepository,
+    private val checkins: CheckinRepository,
+    private val clock: Clock,
+) {
+    /** The user's calendar date right now, in their time zone. */
+    fun today(zone: ZoneId): LocalDate = LocalDate.now(clock.withZone(zone))
 
-    suspend fun create(userId: UUID, input: HabitRequest): Habit =
-        habits.create(userId, input.toDraft())
+    suspend fun list(userId: UUID, zone: ZoneId): List<HabitWithProgress> {
+        val list = habits.listFor(userId)
+        val dates = checkins.datesFor(list.map { it.id })
+        val today = today(zone)
+        return list.map { HabitWithProgress(it, Streaks.progress(dates[it.id].orEmpty(), today)) }
+    }
 
-    suspend fun update(userId: UUID, habitId: UUID, input: HabitRequest): Habit =
-        habits.update(userId, habitId, input.toDraft()) ?: throw HabitNotFoundException()
+    suspend fun get(userId: UUID, habitId: UUID, zone: ZoneId): HabitWithProgress =
+        withProgress(findOwned(userId, habitId), zone)
+
+    suspend fun create(userId: UUID, input: HabitRequest): HabitWithProgress =
+        // A new habit has no check-ins yet.
+        HabitWithProgress(habits.create(userId, input.toDraft()), HabitProgress.None)
+
+    suspend fun update(userId: UUID, habitId: UUID, input: HabitRequest, zone: ZoneId): HabitWithProgress {
+        val habit = habits.update(userId, habitId, input.toDraft()) ?: throw HabitNotFoundException()
+        return withProgress(habit, zone)
+    }
 
     suspend fun delete(userId: UUID, habitId: UUID) {
         if (!habits.delete(userId, habitId)) throw HabitNotFoundException()
+    }
+
+    /** Checks in for the user's today. Doing it twice is safe: the second time changes nothing (idempotent). */
+    suspend fun checkIn(userId: UUID, habitId: UUID, zone: ZoneId): CheckInResult {
+        val habit = findOwned(userId, habitId)
+        val created = checkins.add(habit.id, today(zone))
+        return CheckInResult(created, withProgress(habit, zone))
+    }
+
+    /** Removes today's check-in, if there is one. Also safe to repeat. */
+    suspend fun undoCheckIn(userId: UUID, habitId: UUID, zone: ZoneId): HabitWithProgress {
+        val habit = findOwned(userId, habitId)
+        checkins.remove(habit.id, today(zone))
+        return withProgress(habit, zone)
+    }
+
+    /** The authorization rule: only the owner's habit is found. */
+    private suspend fun findOwned(userId: UUID, habitId: UUID): Habit =
+        habits.find(userId, habitId) ?: throw HabitNotFoundException()
+
+    private suspend fun withProgress(habit: Habit, zone: ZoneId): HabitWithProgress {
+        val dates = checkins.datesFor(listOf(habit.id))[habit.id].orEmpty()
+        return HabitWithProgress(habit, Streaks.progress(dates, today(zone)))
     }
 
     /** Checks the shared rules, then turns the request into clean domain values. */
