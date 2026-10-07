@@ -37,6 +37,11 @@ object ErrorCodes {
     // Habits
     const val HABIT_NOT_FOUND = "HABIT_NOT_FOUND"
 
+    // Groups
+    const val GROUP_NOT_FOUND = "GROUP_NOT_FOUND"
+    const val INVITE_CODE_INVALID = "INVITE_CODE_INVALID"
+    const val GROUP_FULL = "GROUP_FULL"
+
     // Field validation
     const val NAME_EMPTY = "NAME_EMPTY"
     const val NAME_TOO_LONG = "NAME_TOO_LONG"

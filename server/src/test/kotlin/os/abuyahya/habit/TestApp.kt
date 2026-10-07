@@ -24,7 +24,7 @@ private fun testConfig() = MapApplicationConfig(
     "database.url" to postgres.jdbcUrl,
     "database.user" to postgres.username,
     "database.password" to postgres.password,
-    "database.maxPoolSize" to "2",
+    "database.maxPoolSize" to "10", // enough for the concurrent-join test
     "jwt.secret" to "test-secret",
     "jwt.issuer" to "habit-app",
     "jwt.audience" to "habit-app-users",

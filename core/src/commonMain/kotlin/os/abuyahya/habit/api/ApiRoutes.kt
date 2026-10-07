@@ -24,6 +24,18 @@ object ApiRoutes {
     fun habitCheckinToday(id: String) = "$HABITS/$id/checkins/today"
 }
 
+object GroupRoutes {
+    private const val GROUPS = "/api/v1/groups"
+    const val LIST = GROUPS
+    const val JOIN = "$GROUPS/join"
+    /** Server route patterns; the app uses the functions below. */
+    const val GROUP = "$GROUPS/{id}"
+    const val MY_MEMBERSHIP = "$GROUPS/{id}/members/me"
+    fun group(id: String) = "$GROUPS/$id"
+    /** DELETE: leave the group. */
+    fun myMembership(id: String) = "$GROUPS/$id/members/me"
+}
+
 object ApiHeaders {
     /**
      * The phone's time zone, as an IANA id like "Asia/Amman". The server uses it to know the user's "today".

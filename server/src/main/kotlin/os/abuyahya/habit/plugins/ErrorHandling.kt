@@ -9,6 +9,7 @@ import os.abuyahya.habit.api.ApiError
 import os.abuyahya.habit.api.ErrorCodes
 import os.abuyahya.habit.auth.api.authErrorResponses
 import os.abuyahya.habit.errors.ValidationException
+import os.abuyahya.habit.groups.api.groupErrorResponses
 import os.abuyahya.habit.habits.api.habitErrorResponses
 import os.abuyahya.habit.security.UnauthorizedException
 
@@ -26,6 +27,7 @@ fun Application.configureErrorHandling() {
         // Each feature maps its own domain errors
         authErrorResponses()
         habitErrorResponses()
+        groupErrorResponses()
 
         // Malformed JSON, missing fields, wrong types.
         exception<BadRequestException> { call, _ ->

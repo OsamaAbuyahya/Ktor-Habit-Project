@@ -120,8 +120,10 @@ A habit app with small-group accountability: you and a few friends do a challeng
 
 ## M4: Groups
 
-- [ ] `groups` and `group_members` tables
-- [ ] `POST /groups`, and `POST /groups/join` with an invite code
+- [x] `groups` and `group_members` tables (many-to-many)
+- [x] `POST /groups`, and `POST /groups/join` with an invite code (7 random letters, ~27 billion codes)
+- [x] 8-member limit, safe when people join at the same moment (row lock, tested with 10 parallel joins)
+- [x] Leave a group; the last member leaving deletes it
 - [ ] `GET /groups/{id}/today`: who checked in today
 - [ ] Permissions: only members can see a group
 - [ ] Pagination for group history
