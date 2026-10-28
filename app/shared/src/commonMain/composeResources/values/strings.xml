@@ -114,4 +114,54 @@
         <item quantity="other">Nice! %1$d days in a row 🔥</item>
     </plurals>
     <string name="undo">Undo</string>
+    <!-- Groups (M4) -->
+    <string name="groups">Groups</string>
+    <string name="create_group">Create group</string>
+    <string name="join_group">Join with code</string>
+    <string name="no_groups_title">No groups yet</string>
+    <string name="no_groups_body">Habits stick better with friends. Start a group or join one with a code.</string>
+    <string name="checked_in_today">%1$d of %2$d checked in today</string>
+    <string name="no_shared_habit">No shared habit yet</string>
+    <string name="group_streak_none">Start a group streak: get everyone to check in today</string>
+    <plurals name="group_streak">
+        <item quantity="one">Everyone checked in %1$d day in a row</item>
+        <item quantity="other">Everyone checked in %1$d days in a row</item>
+    </plurals>
+    <string name="this_week">This week</string>
+    <string name="today_in_group">Today</string>
+    <string name="you">You</string>
+    <string name="member_done">Done</string>
+    <string name="member_not_yet">Not yet</string>
+    <string name="just_you_title">It’s just you so far</string>
+    <string name="just_you_body">Share the invite code. Up to 8 people can join.</string>
+    <string name="share_invite">Share invite</string>
+    <string name="share_invite_message">Join my group "%1$s" on Hayya with this code: %2$s</string>
+    <string name="group_load_error">Couldn’t load this group.</string>
+    <string name="start_group">Start a group</string>
+    <string name="create_group_sub">Name it, then invite up to 7 friends.</string>
+    <string name="group_name">Group name</string>
+    <string name="group_name_placeholder">e.g. Gym Buddies</string>
+    <string name="error_group_name_empty">Give your group a name.</string>
+    <string name="error_group_name_too_long">Keep it to 40 characters or less.</string>
+    <string name="code_ready">Your group is ready</string>
+    <string name="code_ready_sub">Send this code to friends so they can join %1$s.</string>
+    <string name="invite_code">Invite code</string>
+    <string name="copy_code">Copy code</string>
+    <string name="copied">Copied</string>
+    <string name="up_to_8">Up to 8 members per group</string>
+    <string name="go_to_group">Go to group</string>
+    <string name="join_title">Join a group</string>
+    <string name="join_sub">Enter the code a friend sent you.</string>
+    <string name="join">Join group</string>
+    <string name="error_code_invalid">We couldn’t find that code. Check it and try again.</string>
+    <string name="error_group_full">This group is full (8 of 8). Ask a friend to start a new one.</string>
+    <string name="joined_group">You joined %1$s 👋</string>
+    <string name="leave_group">Leave group</string>
+    <string name="leave_group_question">Leave this group?</string>
+    <string name="leave_group_body">Your habit stays yours, but friends won’t see your check-ins here anymore.</string>
+    <string name="leave">Leave</string>
+    <string name="left_group">You left the group</string>
+    <string name="group_optional">Group (optional)</string>
+    <string name="group_help">Friends in the group see when you check in.</string>
+    <string name="just_me">Just me</string>
 </resources>

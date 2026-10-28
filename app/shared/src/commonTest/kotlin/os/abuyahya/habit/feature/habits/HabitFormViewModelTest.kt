@@ -19,6 +19,11 @@ import os.abuyahya.habit.feature.habits.presentation.form.HabitFormEffect
 import os.abuyahya.habit.feature.habits.presentation.form.HabitFormIntent
 import os.abuyahya.habit.feature.habits.presentation.form.HabitFormViewModel
 import os.abuyahya.habit.feature.habits.presentation.form.HabitNameProblem
+import os.abuyahya.habit.feature.habits.presentation.form.GroupOption
+import os.abuyahya.habit.feature.groups.FakeGroupRepository
+import os.abuyahya.habit.feature.groups.domain.GroupSummary
+import os.abuyahya.habit.feature.groups.domain.usecase.ObserveGroupsUseCase
+import os.abuyahya.habit.feature.groups.domain.usecase.RefreshGroupsUseCase
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
@@ -39,14 +44,20 @@ class HabitFormViewModelTest {
     @AfterTest
     fun tearDown() = Dispatchers.resetMain()
 
+    private val groups = FakeGroupRepository(initial = listOf(
+        GroupSummary("g1", "Morning Crew", "K7P-2QXM", 2, 0, 0, null, emptyList()),
+    ))
+
     private fun viewModel(habitId: String? = null): HabitFormViewModel {
-        val logout = LogoutUseCase(FakeAuthRepository(), habits)
+        val logout = LogoutUseCase(FakeAuthRepository(), habits, groups)
         return HabitFormViewModel(
             habitId,
             ObserveHabitsUseCase(habits),
             GetHabitUseCase(habits, logout),
             SaveHabitUseCase(habits, logout),
             DeleteHabitUseCase(habits, logout),
+            ObserveGroupsUseCase(groups),
+            RefreshGroupsUseCase(groups, logout),
         )
     }
 
@@ -158,5 +169,37 @@ class HabitFormViewModelTest {
         vm.onIntent(HabitFormIntent.DeleteDismissed)
         assertFalse(vm.state.value.showDeleteDialog)
         assertEquals(1, habits.server.size)
+    }
+
+    // Group picker
+
+    @Test
+    fun pickerListsMyGroups() {
+        assertEquals(listOf(GroupOption("g1", "Morning Crew")), viewModel().state.value.groups)
+    }
+
+    @Test
+    fun groupsAreLoadedIfNotYet() {
+        groups.groups.value = null
+        viewModel()
+        assertTrue("refresh" in groups.calls)
+    }
+
+    @Test
+    fun savingSharesWithThePickedGroup() = runTest {
+        val vm = viewModel()
+        vm.onIntent(HabitFormIntent.NameChanged("Run"))
+        vm.onIntent(HabitFormIntent.GroupPicked("g1"))
+
+        vm.onIntent(HabitFormIntent.Save)
+
+        assertEquals(HabitFormEffect.Saved, vm.effects.first())
+        assertEquals("g1", habits.server.last().groupId)
+    }
+
+    @Test
+    fun editShowsTheHabitsGroup() {
+        habits.habits.value = listOf(read.copy(groupId = "g1"))
+        assertEquals("g1", viewModel("h1").state.value.groupId)
     }
 }

@@ -1,5 +1,6 @@
 package os.abuyahya.habit.feature.habits
 
+import os.abuyahya.habit.feature.groups.FakeGroupRepository
 import kotlinx.coroutines.test.runTest
 import os.abuyahya.habit.api.ErrorCodes
 import os.abuyahya.habit.api.FieldError
@@ -23,7 +24,7 @@ class HabitUseCasesTest {
 
     private val auth = FakeAuthRepository().apply { session.value = SessionState.LoggedIn(UserDto("u1", "Layla", "l@x.com")) }
     private val habits = FakeHabitRepository(initial = emptyList())
-    private val logout = LogoutUseCase(auth, habits)
+    private val logout = LogoutUseCase(auth, habits, FakeGroupRepository())
 
     @Test
     fun saveRejectsInvalidInputWithoutCallingTheServer() = runTest {

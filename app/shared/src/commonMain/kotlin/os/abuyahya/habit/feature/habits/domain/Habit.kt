@@ -15,6 +15,8 @@ data class Habit(
     /** Days in a row up to today (or yesterday, if today isn't done yet). */
     val currentStreak: Int = 0,
     val bestStreak: Int = 0,
+    /** The group it's shared with, or null for "Just me". */
+    val groupId: String? = null,
 )
 
 /** What the user fills in on the habit form. */
@@ -23,6 +25,7 @@ data class HabitInput(
     val emoji: String,
     val color: Int,
     val reminderTime: String?,
+    val groupId: String? = null,
 )
 
 sealed interface HabitResult<out T> {

@@ -35,7 +35,7 @@ class FakeHabitRepository(initial: List<Habit>? = null) : HabitRepository {
     }
 
     override suspend fun create(input: HabitInput) = answer {
-        Habit("h${nextId++}", input.name, input.emoji, input.color, input.reminderTime).also {
+        Habit("h${nextId++}", input.name, input.emoji, input.color, input.reminderTime, groupId = input.groupId).also {
             server += it
             habits.value = habits.value.orEmpty() + it
         }
@@ -44,7 +44,7 @@ class FakeHabitRepository(initial: List<Habit>? = null) : HabitRepository {
     override suspend fun update(id: String, input: HabitInput): HabitResult<Habit> {
         calls += "update:$id"
         return answer {
-            val updated = Habit(id, input.name, input.emoji, input.color, input.reminderTime)
+            val updated = Habit(id, input.name, input.emoji, input.color, input.reminderTime, groupId = input.groupId)
             server.indices.filter { server[it].id == id }.forEach { server[it] = updated }
             habits.value = habits.value?.map { if (it.id == id) updated else it }
             updated

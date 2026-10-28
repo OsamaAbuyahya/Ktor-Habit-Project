@@ -6,10 +6,14 @@ import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import os.abuyahya.habit.api.ErrorCodes
+import os.abuyahya.habit.feature.groups.domain.usecase.ObserveGroupsUseCase
+import os.abuyahya.habit.feature.groups.domain.usecase.RefreshGroupsUseCase
 import os.abuyahya.habit.feature.habits.domain.Habit
 import os.abuyahya.habit.feature.habits.domain.HabitError
 import os.abuyahya.habit.feature.habits.domain.HabitInput
@@ -26,6 +30,8 @@ class HabitFormViewModel(
     private val getHabit: GetHabitUseCase,
     private val saveHabit: SaveHabitUseCase,
     private val deleteHabit: DeleteHabitUseCase,
+    observeGroups: ObserveGroupsUseCase,
+    private val refreshGroups: RefreshGroupsUseCase,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(HabitFormState(habitId = habitId))
@@ -35,6 +41,12 @@ class HabitFormViewModel(
     val effects = _effects.receiveAsFlow()
 
     init {
+        // The group picker lists the user's groups; load them if the Groups tab hasn't yet.
+        observeGroups()
+            .onEach { groups -> _state.update { it.copy(groups = groups.orEmpty().map { g -> GroupOption(g.id, g.name) }) } }
+            .launchIn(viewModelScope)
+        if (observeGroups().value == null) viewModelScope.launch { refreshGroups() }
+
         if (habitId != null) {
             // Use the list we already have, so the form opens filled in; ask the server only if it isn't there.
             val cached = observeHabits().value?.firstOrNull { it.id == habitId }
@@ -52,6 +64,7 @@ class HabitFormViewModel(
             is HabitFormIntent.ColorPicked -> _state.update { it.copy(color = intent.color) }
             HabitFormIntent.ReminderToggled -> _state.update { it.copy(reminderOn = !it.reminderOn) }
             is HabitFormIntent.ReminderTimePicked -> _state.update { it.copy(reminderTime = intent.time) }
+            is HabitFormIntent.GroupPicked -> _state.update { it.copy(groupId = intent.groupId) }
             HabitFormIntent.Save -> save()
             HabitFormIntent.DeleteClicked -> _state.update { it.copy(showDeleteDialog = true) }
             HabitFormIntent.DeleteDismissed -> _state.update { it.copy(showDeleteDialog = false) }
@@ -83,6 +96,7 @@ class HabitFormViewModel(
             color = habit.color,
             reminderOn = habit.reminderTime != null,
             reminderTime = habit.reminderTime ?: it.reminderTime,
+            groupId = habit.groupId,
             isLoading = false,
         )
     }
@@ -98,6 +112,7 @@ class HabitFormViewModel(
                 emoji = current.emoji,
                 color = current.color,
                 reminderTime = current.reminderTime.takeIf { current.reminderOn },
+                groupId = current.groupId,
             )
             val result = saveHabit(current.habitId, input)
             _state.update { it.copy(isSaving = false) }

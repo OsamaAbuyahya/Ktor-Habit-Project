@@ -36,7 +36,7 @@ class SaveHabitUseCase(
     private val logout: LogoutUseCase,
 ) {
     suspend operator fun invoke(id: String?, input: HabitInput): HabitResult<Habit> {
-        val errors = HabitRules.validate(HabitRequest(input.name, input.emoji, input.color, input.reminderTime))
+        val errors = HabitRules.validate(HabitRequest(input.name, input.emoji, input.color, input.reminderTime, input.groupId))
         if (errors.isNotEmpty()) return HabitResult.Failure(HabitError.Validation(errors))
 
         val clean = input.copy(name = input.name.trim())

@@ -78,6 +78,7 @@ private fun HabitDto.toDomain() = Habit(
     doneToday = doneToday,
     currentStreak = currentStreak,
     bestStreak = bestStreak,
+    groupId = groupId,
 )
 
-private fun HabitInput.toRequest() = HabitRequest(name = name, emoji = emoji, color = color, reminderTime = reminderTime)
+private fun HabitInput.toRequest() = HabitRequest(name = name, emoji = emoji, color = color, reminderTime = reminderTime, groupId = groupId)

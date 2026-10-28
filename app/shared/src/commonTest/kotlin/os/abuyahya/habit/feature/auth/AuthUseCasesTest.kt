@@ -1,5 +1,6 @@
 package os.abuyahya.habit.feature.auth
 
+import os.abuyahya.habit.feature.groups.FakeGroupRepository
 import kotlinx.coroutines.test.runTest
 import os.abuyahya.habit.api.ErrorCodes
 import os.abuyahya.habit.api.FieldError
@@ -68,7 +69,7 @@ class AuthUseCasesTest {
         val habits = FakeHabitRepository(initial = emptyList())
         repository.session.value = SessionState.LoggedIn(UserDto("u1", "Layla", "layla@example.com"))
 
-        LogoutUseCase(repository, habits)()
+        LogoutUseCase(repository, habits, FakeGroupRepository())()
 
         assertEquals(SessionState.LoggedOut, repository.session.value)
         assertEquals(null, habits.habits.value)

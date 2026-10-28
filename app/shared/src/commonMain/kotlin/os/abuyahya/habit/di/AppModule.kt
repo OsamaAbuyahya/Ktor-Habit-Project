@@ -23,6 +23,18 @@ import os.abuyahya.habit.feature.auth.domain.usecase.LogoutUseCase
 import os.abuyahya.habit.feature.auth.domain.usecase.ObserveSessionUseCase
 import os.abuyahya.habit.feature.auth.domain.usecase.RegisterUseCase
 import os.abuyahya.habit.feature.auth.domain.usecase.RestoreSessionUseCase
+import os.abuyahya.habit.feature.groups.data.GroupApi
+import os.abuyahya.habit.feature.groups.data.GroupRepositoryImpl
+import os.abuyahya.habit.feature.groups.domain.GroupRepository
+import os.abuyahya.habit.feature.groups.domain.usecase.CreateGroupUseCase
+import os.abuyahya.habit.feature.groups.domain.usecase.GetGroupDetailUseCase
+import os.abuyahya.habit.feature.groups.domain.usecase.JoinGroupUseCase
+import os.abuyahya.habit.feature.groups.domain.usecase.LeaveGroupUseCase
+import os.abuyahya.habit.feature.groups.domain.usecase.ObserveGroupsUseCase
+import os.abuyahya.habit.feature.groups.domain.usecase.RefreshGroupsUseCase
+import os.abuyahya.habit.feature.groups.presentation.detail.GroupDetailViewModel
+import os.abuyahya.habit.feature.groups.presentation.invite.InviteViewModel
+import os.abuyahya.habit.feature.groups.presentation.list.GroupsViewModel
 import os.abuyahya.habit.feature.habits.data.HabitApi
 import os.abuyahya.habit.feature.habits.data.HabitRepositoryImpl
 import os.abuyahya.habit.feature.habits.domain.HabitRepository
@@ -66,11 +78,13 @@ val appModule = module {
     }
     single { AuthApi(get()) }
     single { HabitApi(get()) }
+    single { GroupApi(get()) }
 
     // Repositories
     single<AuthRepository> { AuthRepositoryImpl(get(), get()) }
     single<LanguageRepository> { LanguageRepositoryImpl(get(Stores.Plain), get(named("deviceLanguage"))) }
     single<HabitRepository> { HabitRepositoryImpl(get()) }
+    single<GroupRepository> { GroupRepositoryImpl(get()) }
 
     // Use cases: the only thing ViewModels talk to
     factoryOf(::RegisterUseCase)
@@ -88,6 +102,12 @@ val appModule = module {
     factoryOf(::DeleteHabitUseCase)
     factoryOf(::ToggleCheckInUseCase)
     factoryOf(::UndoCheckInUseCase)
+    factoryOf(::ObserveGroupsUseCase)
+    factoryOf(::RefreshGroupsUseCase)
+    factoryOf(::GetGroupDetailUseCase)
+    factoryOf(::CreateGroupUseCase)
+    factoryOf(::JoinGroupUseCase)
+    factoryOf(::LeaveGroupUseCase)
 
     // ViewModels
     viewModelOf(::AppViewModel)
@@ -96,7 +116,10 @@ val appModule = module {
     viewModelOf(::TodayViewModel)
     viewModelOf(::ProfileViewModel)
     // The habit id (or null for a new habit) is passed in from the screen.
-    viewModel { params -> HabitFormViewModel(params.getOrNull(), get(), get(), get(), get()) }
+    viewModel { params -> HabitFormViewModel(params.getOrNull(), get(), get(), get(), get(), get(), get()) }
+    viewModelOf(::GroupsViewModel)
+    viewModel { params -> GroupDetailViewModel(params.get(), get(), get()) }
+    viewModel { params -> InviteViewModel(params.get(), get(), get()) }
 }
 
 fun initKoin(config: KoinAppDeclaration = {}): KoinApplication = startKoin {

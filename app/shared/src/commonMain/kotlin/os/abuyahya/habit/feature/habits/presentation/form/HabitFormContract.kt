@@ -9,6 +9,9 @@ import os.abuyahya.habit.validation.HabitRules
 /** The icons offered in the form, from the design. */
 val HabitEmojis = listOf("🏃", "📖", "💧", "🕌", "🧘", "🥗", "✍️", "😴")
 
+/** A group the habit can be shared with. */
+data class GroupOption(val id: String, val name: String)
+
 data class HabitFormState(
     /** Null when creating a new habit. */
     val habitId: String? = null,
@@ -18,6 +21,9 @@ data class HabitFormState(
     val reminderOn: Boolean = true,
     /** "HH:mm", kept even while the reminder is off, so turning it back on restores it. */
     val reminderTime: String = "08:00",
+    /** The group to share with, or null for "Just me". */
+    val groupId: String? = null,
+    val groups: List<GroupOption> = emptyList(),
     val nameProblem: HabitNameProblem? = null,
     /** Loading an existing habit to edit. */
     val isLoading: Boolean = false,
@@ -41,6 +47,7 @@ sealed interface HabitFormIntent {
     data class ColorPicked(val color: Int) : HabitFormIntent
     data object ReminderToggled : HabitFormIntent
     data class ReminderTimePicked(val time: String) : HabitFormIntent
+    data class GroupPicked(val groupId: String?) : HabitFormIntent
     data object Save : HabitFormIntent
     data object DeleteClicked : HabitFormIntent
     data object DeleteConfirmed : HabitFormIntent

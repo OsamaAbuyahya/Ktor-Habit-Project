@@ -1,5 +1,6 @@
 package os.abuyahya.habit.feature.habits
 
+import os.abuyahya.habit.feature.groups.FakeGroupRepository
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -39,7 +40,7 @@ class TodayViewModelTest {
     fun tearDown() = Dispatchers.resetMain()
 
     private fun viewModel(): TodayViewModel {
-        val logout = LogoutUseCase(FakeAuthRepository(), habits)
+        val logout = LogoutUseCase(FakeAuthRepository(), habits, FakeGroupRepository())
         return TodayViewModel(
             ObserveHabitsUseCase(habits),
             RefreshHabitsUseCase(habits, logout),

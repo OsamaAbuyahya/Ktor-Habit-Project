@@ -36,6 +36,7 @@ import org.koin.core.parameter.parametersOf
 import os.abuyahya.habit.feature.habits.presentation.form.components.ColorPicker
 import os.abuyahya.habit.feature.habits.presentation.form.components.DeleteHabitButton
 import os.abuyahya.habit.feature.habits.presentation.form.components.EmojiPicker
+import os.abuyahya.habit.feature.habits.presentation.form.components.GroupPicker
 import os.abuyahya.habit.feature.habits.presentation.form.components.HabitPreviewCard
 import os.abuyahya.habit.feature.habits.presentation.form.components.ReminderSection
 import os.abuyahya.habit.ui.components.BackBar
@@ -125,6 +126,12 @@ fun HabitFormScreen(
                     onTimePicked = { onIntent(HabitFormIntent.ReminderTimePicked(it)) },
                 )
 
+                GroupPicker(
+                    groups = state.groups,
+                    selectedId = state.groupId,
+                    onPick = { onIntent(HabitFormIntent.GroupPicked(it)) },
+                )
+
                 PrimaryButton(
                     text = stringResource(Res.string.save_habit),
                     loading = state.isSaving,
@@ -162,7 +169,7 @@ private fun HabitFormNewPreview() = HayyaPreview(padded = false) {
 @Composable
 private fun HabitFormEditArabicPreview() = HayyaPreview(Language.AR, padded = false) {
     HabitFormScreen(
-        HabitFormState(habitId = "1", name = "قراءة 10 صفحات", emoji = "📖", color = 2, reminderTime = "21:00"),
+        HabitFormState(habitId = "1", name = "قراءة 10 صفحات", emoji = "📖", color = 2, reminderTime = "21:00", groupId = "g1", groups = listOf(GroupOption("g1", "شلة الصباح"))),
         onIntent = {}, onBack = {},
     )
 }

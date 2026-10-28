@@ -36,6 +36,15 @@ enum class HayyaIcon(val resource: DrawableResource, val mirrorsInRtl: Boolean =
     ProfileTabSelected(Res.drawable.ic_person_fill),
     CheckCircleFilled(Res.drawable.ic_check_circle_fill),
     RadioUnchecked(Res.drawable.ic_radio_unchecked),
+    GroupsTab(Res.drawable.ic_group),
+    GroupsTabSelected(Res.drawable.ic_group_fill),
+    GroupAdd(Res.drawable.ic_group_add),
+    Tag(Res.drawable.ic_tag),
+    ChevronForward(Res.drawable.ic_chevron_right, mirrorsInRtl = true),
+    PersonAdd(Res.drawable.ic_person_add),
+    Share(Res.drawable.ic_share),
+    Copy(Res.drawable.ic_content_copy),
+    GroupOff(Res.drawable.ic_group_off),
 }
 
 

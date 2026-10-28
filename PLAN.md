@@ -130,7 +130,9 @@ A habit app with small-group accountability: you and a few friends do a challeng
 - [x] Permissions: only members can see a group; sharing needs membership
 - [x] Pagination for group history (cursor / keyset)
 - [x] Group progress in one JOIN query, not one per member (no N+1)
-- [ ] App: group screen, invite and join flows
+- [x] App: Groups tab, group screen (streak, this week, members), create and join with code, leave
+- [x] App: share a habit with a group from the habit form
+- [x] Tried on the emulator
 
 ## M5: Reminders
 

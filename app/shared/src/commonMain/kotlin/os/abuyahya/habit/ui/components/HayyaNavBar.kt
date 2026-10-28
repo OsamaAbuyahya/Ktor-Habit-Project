@@ -22,6 +22,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import habit_app.app.shared.generated.resources.Res
+import habit_app.app.shared.generated.resources.groups
 import habit_app.app.shared.generated.resources.profile
 import habit_app.app.shared.generated.resources.today
 import org.jetbrains.compose.resources.stringResource
@@ -30,8 +31,8 @@ import os.abuyahya.habit.ui.preview.HayyaPreview
 
 enum class NavTab(val icon: HayyaIcon, val selectedIcon: HayyaIcon) {
     Today(HayyaIcon.TodayTab, HayyaIcon.TodayTabSelected),
+    Groups(HayyaIcon.GroupsTab, HayyaIcon.GroupsTabSelected),
     Profile(HayyaIcon.ProfileTab, HayyaIcon.ProfileTabSelected),
-    // Groups arrives in M4.
 }
 
 /** The floating capsule at the bottom. Labels are always shown; the selected tab gets a filled icon and a pill. */
@@ -51,6 +52,7 @@ fun HayyaNavBar(selected: NavTab, onSelect: (NavTab) -> Unit, modifier: Modifier
             val isSelected = tab == selected
             val label = when (tab) {
                 NavTab.Today -> stringResource(Res.string.today)
+                NavTab.Groups -> stringResource(Res.string.groups)
                 NavTab.Profile -> stringResource(Res.string.profile)
             }
             Column(
@@ -77,4 +79,4 @@ private fun HayyaNavBarPreview() = HayyaPreview { HayyaNavBar(NavTab.Today, onSe
 
 @Preview
 @Composable
-private fun HayyaNavBarArabicPreview() = HayyaPreview(Language.AR) { HayyaNavBar(NavTab.Profile, onSelect = {}) }
+private fun HayyaNavBarArabicPreview() = HayyaPreview(Language.AR) { HayyaNavBar(NavTab.Groups, onSelect = {}) }

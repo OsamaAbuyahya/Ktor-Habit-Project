@@ -1,5 +1,6 @@
 package os.abuyahya.habit.feature.profile
 
+import os.abuyahya.habit.feature.groups.FakeGroupRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
@@ -43,7 +44,7 @@ class ProfileViewModelTest {
         ObserveSessionUseCase(auth),
         ObserveLanguageUseCase(language),
         SetLanguageUseCase(language),
-        LogoutUseCase(auth, habits),
+        LogoutUseCase(auth, habits, FakeGroupRepository()),
     )
 
     @Test
