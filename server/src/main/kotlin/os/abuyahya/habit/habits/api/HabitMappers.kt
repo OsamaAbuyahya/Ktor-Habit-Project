@@ -16,4 +16,5 @@ fun HabitWithProgress.toDto() = HabitDto(
     doneToday = progress.doneToday,
     currentStreak = progress.currentStreak,
     bestStreak = progress.bestStreak,
+    groupId = habit.groupId?.toString(),
 )

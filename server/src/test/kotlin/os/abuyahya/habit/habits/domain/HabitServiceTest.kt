@@ -1,8 +1,11 @@
 package os.abuyahya.habit.habits.domain
 
 import kotlinx.coroutines.runBlocking
+import os.abuyahya.habit.api.ErrorCodes
+import os.abuyahya.habit.api.FieldError
 import os.abuyahya.habit.api.HabitRequest
 import os.abuyahya.habit.errors.ValidationException
+import os.abuyahya.habit.groups.domain.GroupRepository
 import java.time.Instant
 import java.time.Clock
 import java.time.LocalDate
@@ -23,12 +26,12 @@ class HabitServiceTest {
         override suspend fun listFor(userId: UUID) = habits.filter { it.userId == userId }
         override suspend fun find(userId: UUID, habitId: UUID) = habits.firstOrNull { it.id == habitId && it.userId == userId }
         override suspend fun create(userId: UUID, draft: HabitDraft) =
-            Habit(UUID.randomUUID(), userId, draft.name, draft.emoji, draft.color, draft.reminderTime, Instant.EPOCH, Instant.EPOCH)
+            Habit(UUID.randomUUID(), userId, draft.name, draft.emoji, draft.color, draft.reminderTime, draft.groupId, Instant.EPOCH, Instant.EPOCH)
                 .also { habits += it }
         override suspend fun update(userId: UUID, habitId: UUID, draft: HabitDraft): Habit? {
             val index = habits.indexOfFirst { it.id == habitId && it.userId == userId }
             if (index < 0) return null
-            habits[index] = habits[index].copy(name = draft.name, emoji = draft.emoji, color = draft.color, reminderTime = draft.reminderTime)
+            habits[index] = habits[index].copy(name = draft.name, emoji = draft.emoji, color = draft.color, reminderTime = draft.reminderTime, groupId = draft.groupId)
             return habits[index]
         }
         override suspend fun delete(userId: UUID, habitId: UUID) = habits.removeIf { it.id == habitId && it.userId == userId }
@@ -47,7 +50,19 @@ class HabitServiceTest {
     private val checkins = FakeCheckinRepository()
     // 2026-10-03 at 21:30 UTC: already Oct 4 in Amman (UTC+3), still Oct 3 in New York (UTC-4).
     private val clock = Clock.fixed(Instant.parse("2026-10-03T21:30:00Z"), ZoneOffset.UTC)
-    private val service = HabitService(repository, checkins, clock)
+    /** Only membership matters to HabitService: [memberships] holds (group, user) pairs. */
+    private class FakeGroups(val memberships: MutableSet<Pair<UUID, UUID>> = mutableSetOf()) : GroupRepository {
+        override suspend fun isMember(groupId: UUID, userId: UUID) = (groupId to userId) in memberships
+        override suspend fun create(name: String, inviteCode: String, creatorId: UUID, now: Instant) = error("not used")
+        override suspend fun findByCode(inviteCode: String) = error("not used")
+        override suspend fun findForMember(groupId: UUID, userId: UUID) = error("not used")
+        override suspend fun listForUser(userId: UUID) = error("not used")
+        override suspend fun addMember(groupId: UUID, userId: UUID, maxMembers: Int, now: Instant) = error("not used")
+        override suspend fun removeMember(groupId: UUID, userId: UUID) = error("not used")
+    }
+
+    private val groups = FakeGroups()
+    private val service = HabitService(repository, checkins, groups, clock)
     private val amman = ZoneId.of("Asia/Amman")
     private val newYork = ZoneId.of("America/New_York")
     private val sara = UUID.randomUUID()
@@ -78,6 +93,21 @@ class HabitServiceTest {
         assertFailsWith<HabitNotFoundException> { service.checkIn(omar, sarasHabit.id, amman) }
         assertEquals(listOf(sarasHabit), service.list(sara, amman).map { it.habit })
         assertTrue(checkins.dates.isEmpty())
+    }
+
+    @Test
+    fun sharingNeedsMembershipOfThatGroup(): Unit = runBlocking {
+        val crew = UUID.randomUUID()
+        val strangers = UUID.randomUUID()
+        groups.memberships += crew to sara
+
+        val shared = service.create(sara, HabitRequest("Run", "🏃", 0, groupId = crew.toString())).habit
+        assertEquals(crew, shared.groupId)
+
+        val error = assertFailsWith<ValidationException> {
+            service.create(sara, HabitRequest("Run", "🏃", 0, groupId = strangers.toString()))
+        }
+        assertEquals(listOf(FieldError("groupId", ErrorCodes.GROUP_NOT_FOUND)), error.fields)
     }
 
     @Test

@@ -4,6 +4,7 @@ import io.ktor.server.application.*
 import io.ktor.server.netty.*
 import os.abuyahya.habit.auth.domain.AuthService
 import os.abuyahya.habit.database.configureDatabase
+import os.abuyahya.habit.groups.data.ExposedGroupActivityRepository
 import os.abuyahya.habit.groups.data.ExposedGroupRepository
 import os.abuyahya.habit.groups.domain.GroupService
 import os.abuyahya.habit.groups.domain.SecureInviteCodeGenerator
@@ -35,13 +36,14 @@ fun Application.module(clock: Clock = Clock.systemUTC()) {
     val habitRepository = ExposedHabitRepository(database)
     val checkinRepository = ExposedCheckinRepository(database)
     val groupRepository = ExposedGroupRepository(database)
+    val groupActivityRepository = ExposedGroupActivityRepository(database)
     // security
     val jwtService = JwtService(JwtConfig.from(environment.config))
     // domain
     val userService = UserService(userRepository)
     val authService = AuthService(userRepository, Argon2PasswordHasher(), jwtService)
-    val habitService = HabitService(habitRepository, checkinRepository, clock)
-    val groupService = GroupService(groupRepository, SecureInviteCodeGenerator())
+    val habitService = HabitService(habitRepository, checkinRepository, groupRepository, clock)
+    val groupService = GroupService(groupRepository, groupActivityRepository, SecureInviteCodeGenerator(), clock)
 
     configureSerialization()
     configureErrorHandling()

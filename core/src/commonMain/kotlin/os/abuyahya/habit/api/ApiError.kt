@@ -53,4 +53,8 @@ object ErrorCodes {
     const val EMOJI_INVALID = "EMOJI_INVALID"
     const val COLOR_INVALID = "COLOR_INVALID"
     const val REMINDER_TIME_INVALID = "REMINDER_TIME_INVALID"
+
+    // Query parameters
+    const val DATE_INVALID = "DATE_INVALID"
+    const val LIMIT_INVALID = "LIMIT_INVALID"
 }

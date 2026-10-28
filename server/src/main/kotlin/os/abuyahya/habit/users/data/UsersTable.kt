@@ -11,6 +11,8 @@ object UsersTable : Table("users") {
     val name = varchar("name", 50)
     val email = varchar("email", 254)
     val passwordHash = text("password_hash")
+    /** IANA id like "Asia/Amman", from the app's X-Time-Zone header. */
+    val timeZone = varchar("time_zone", 64)
     val createdAt = timestamp("created_at").defaultExpression(CurrentTimestamp)
 
     override val primaryKey = PrimaryKey(id)

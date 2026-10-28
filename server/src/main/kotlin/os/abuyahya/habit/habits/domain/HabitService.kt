@@ -1,7 +1,10 @@
 package os.abuyahya.habit.habits.domain
 
+import os.abuyahya.habit.api.ErrorCodes
+import os.abuyahya.habit.api.FieldError
 import os.abuyahya.habit.api.HabitRequest
 import os.abuyahya.habit.errors.ValidationException
+import os.abuyahya.habit.groups.domain.GroupRepository
 import os.abuyahya.habit.validation.HabitRules
 import java.time.Clock
 import java.time.LocalDate
@@ -23,6 +26,7 @@ data class CheckInResult(val created: Boolean, val habit: HabitWithProgress)
 class HabitService(
     private val habits: HabitRepository,
     private val checkins: CheckinRepository,
+    private val groups: GroupRepository,
     private val clock: Clock,
 ) {
     /** The user's calendar date right now, in their time zone. */
@@ -40,10 +44,10 @@ class HabitService(
 
     suspend fun create(userId: UUID, input: HabitRequest): HabitWithProgress =
         // A new habit has no check-ins yet.
-        HabitWithProgress(habits.create(userId, input.toDraft()), HabitProgress.None)
+        HabitWithProgress(habits.create(userId, input.toDraft(userId)), HabitProgress.None)
 
     suspend fun update(userId: UUID, habitId: UUID, input: HabitRequest, zone: ZoneId): HabitWithProgress {
-        val habit = habits.update(userId, habitId, input.toDraft()) ?: throw HabitNotFoundException()
+        val habit = habits.update(userId, habitId, input.toDraft(userId)) ?: throw HabitNotFoundException()
         return withProgress(habit, zone)
     }
 
@@ -74,15 +78,24 @@ class HabitService(
         return HabitWithProgress(habit, Streaks.progress(dates, today(zone)))
     }
 
-    /** Checks the shared rules, then turns the request into clean domain values. */
-    private fun HabitRequest.toDraft(): HabitDraft {
-        val errors = HabitRules.validate(this)
+    /**
+     * Checks the shared rules, then turns the request into clean domain values.
+     * Sharing with a group needs a second authorization check: the habit is yours (checked by the repository),
+     * AND you are a member of that group (checked here).
+     */
+    private suspend fun HabitRequest.toDraft(userId: UUID): HabitDraft {
+        val errors = HabitRules.validate(this).toMutableList()
+        val group = groupId?.let { runCatching { UUID.fromString(it) }.getOrNull() }
+        if (groupId != null && (group == null || !groups.isMember(group, userId))) {
+            errors += FieldError("groupId", ErrorCodes.GROUP_NOT_FOUND)
+        }
         if (errors.isNotEmpty()) throw ValidationException(errors)
         return HabitDraft(
             name = name.trim(),
             emoji = emoji.trim(),
             color = color,
             reminderTime = reminderTime?.let(LocalTime::parse),
+            groupId = group,
         )
     }
 }

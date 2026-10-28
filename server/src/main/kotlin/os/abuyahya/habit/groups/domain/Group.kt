@@ -11,15 +11,5 @@ data class Group(
     val createdAt: Instant,
 )
 
-data class GroupSummary(val group: Group, val memberCount: Int)
-
-data class GroupMember(
-    val userId: UUID,
-    val name: String,
-    val joinedAt: Instant,
-)
-
-data class GroupDetail(val group: Group, val members: List<GroupMember>)
-
 /** What happened when someone tried to join. */
 enum class JoinOutcome { Joined, AlreadyMember, Full }

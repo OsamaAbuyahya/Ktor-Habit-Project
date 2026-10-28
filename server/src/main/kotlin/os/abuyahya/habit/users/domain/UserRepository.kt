@@ -8,4 +8,7 @@ interface UserRepository {
     suspend fun create(name: String, email: String, passwordHash: String): User?
     suspend fun findByEmail(email: String): User?
     suspend fun findById(id: UUID): User?
+
+    /** Saves the user's current time zone. Does nothing (no write) if it's already the same. */
+    suspend fun updateTimeZone(id: UUID, timeZone: String)
 }

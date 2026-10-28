@@ -124,9 +124,12 @@ A habit app with small-group accountability: you and a few friends do a challeng
 - [x] `POST /groups`, and `POST /groups/join` with an invite code (7 random letters, ~27 billion codes)
 - [x] 8-member limit, safe when people join at the same moment (row lock, tested with 10 parallel joins)
 - [x] Leave a group; the last member leaving deletes it
-- [ ] `GET /groups/{id}/today`: who checked in today
-- [ ] Permissions: only members can see a group
-- [ ] Pagination for group history
+- [x] Share a habit with a group (one per person per group: partial unique index)
+- [x] Who checked in today, each member on their own today (stored time zones)
+- [x] Group streak ("everyone who was a member that day") and this week
+- [x] Permissions: only members can see a group; sharing needs membership
+- [x] Pagination for group history (cursor / keyset)
+- [x] Group progress in one JOIN query, not one per member (no N+1)
 - [ ] App: group screen, invite and join flows
 
 ## M5: Reminders

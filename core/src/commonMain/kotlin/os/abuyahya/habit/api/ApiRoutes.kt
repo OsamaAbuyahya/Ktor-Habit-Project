@@ -31,9 +31,15 @@ object GroupRoutes {
     /** Server route patterns; the app uses the functions below. */
     const val GROUP = "$GROUPS/{id}"
     const val MY_MEMBERSHIP = "$GROUPS/{id}/members/me"
+    /** GET, paginated: `?before=YYYY-MM-DD&limit=14`. */
+    const val HISTORY = "$GROUPS/{id}/history"
     fun group(id: String) = "$GROUPS/$id"
     /** DELETE: leave the group. */
     fun myMembership(id: String) = "$GROUPS/$id/members/me"
+    fun history(id: String) = "$GROUPS/$id/history"
+
+    const val HISTORY_DEFAULT_LIMIT = 14
+    const val HISTORY_MAX_LIMIT = 60
 }
 
 object ApiHeaders {

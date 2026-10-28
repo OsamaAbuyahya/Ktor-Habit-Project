@@ -25,6 +25,8 @@ data class HabitDto(
     val doneToday: Boolean = false,
     val currentStreak: Int = 0,
     val bestStreak: Int = 0,
+    /** The group this habit is shared with, or null. */
+    val groupId: String? = null,
 )
 
 /** Body of `POST /habits` (create) and `PUT /habits/{id}` (replace every field). */
@@ -34,4 +36,9 @@ data class HabitRequest(
     val emoji: String,
     val color: Int,
     val reminderTime: String? = null,
+    /**
+     * Share this habit with a group you're in, or null for "Just me".
+     * Each person shares one habit per group: linking a second one moves the link to it.
+     */
+    val groupId: String? = null,
 )

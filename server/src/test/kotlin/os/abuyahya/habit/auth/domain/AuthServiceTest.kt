@@ -24,6 +24,7 @@ class AuthServiceTest {
         }
         override suspend fun findByEmail(email: String) = users.firstOrNull { it.email == email }
         override suspend fun findById(id: UUID) = users.firstOrNull { it.id == id }
+        override suspend fun updateTimeZone(id: UUID, timeZone: String) = Unit
     }
 
     /** "Hashes" by adding a prefix, and records every check so tests can see it happened. */

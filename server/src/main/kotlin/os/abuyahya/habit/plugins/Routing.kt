@@ -12,6 +12,7 @@ import os.abuyahya.habit.habits.api.habitRoutes
 import os.abuyahya.habit.habits.domain.HabitService
 import os.abuyahya.habit.health.healthRoutes
 import os.abuyahya.habit.security.JWT_AUTH
+import os.abuyahya.habit.time.TimeZoneSync
 import os.abuyahya.habit.users.api.userRoutes
 import os.abuyahya.habit.users.domain.UserService
 
@@ -28,6 +29,7 @@ fun Application.configureRouting(
         authRoutes(authService)
 
         authenticate(JWT_AUTH) {
+            install(TimeZoneSync) { save = userService::updateTimeZone }
             userRoutes(userService)
             habitRoutes(habitService)
             groupRoutes(groupService)

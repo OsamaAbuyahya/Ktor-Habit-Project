@@ -12,6 +12,8 @@ data class Habit(
     val color: Int,
     /** The user's local time of day, or null for no reminder. */
     val reminderTime: LocalTime?,
+    /** The group this habit is shared with, or null. */
+    val groupId: UUID?,
     val createdAt: Instant,
     val updatedAt: Instant,
 )
@@ -22,4 +24,6 @@ data class HabitDraft(
     val emoji: String,
     val color: Int,
     val reminderTime: LocalTime?,
+    /** Already checked: the user is a member of this group. */
+    val groupId: UUID?,
 )
