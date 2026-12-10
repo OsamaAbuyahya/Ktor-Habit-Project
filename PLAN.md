@@ -2,7 +2,8 @@
 
 A habit app with small-group accountability: you and a few friends do a challenge together, and everyone sees who checked in today.
 
-**Goal:** learn backend and system design by building a real app, launched on the App Store and Google Play.
+**Goal:** learn backend and system design by building a real, deployed app, and share what I learned on LinkedIn.
+No store launch: the finish line is a live server, a public GitHub repo with a README, a demo video and posts.
 **Stack:** Ktor server + Compose Multiplatform (Android + iOS), with shared DTOs in `core/`.
 
 ## How we work
@@ -10,7 +11,7 @@ A habit app with small-group accountability: you and a few friends do a challeng
 - **Vertical slices:** each milestone goes backend endpoint → tests → app screen → working on both phones.
 - **The backend stays one step ahead:** build and test the endpoint first, then the screen.
 - **`core/` holds only what both sides need:** DTOs, validation rules and API route constants. Database tables stay in `server/`; UI and ViewModels stay in `app/shared/`.
-- **Old app versions stay alive:** apps in the store update slowly, so the server must keep supporting older app versions when a shared DTO changes.
+- **Old app versions stay alive:** installed apps update slowly, so the server must keep supporting older app versions when a shared DTO changes.
 
 ## Modules
 
@@ -43,7 +44,8 @@ A habit app with small-group accountability: you and a few friends do a challeng
 | Auth | JWT + argon2 password hashing | — |
 | Logging | Logback | Kermit |
 | Tests | Ktor test host + Testcontainers | kotlin.test + fakes |
-| CI | GitHub Actions: build + test on every push | same |
+| CI | GitHub Actions: tests + Docker image build on every push | same (Android host tests) |
+| Hosting | Railway: Docker container + managed PostgreSQL | Server chosen at build time (`hayya.apiUrl`) |
 
 **API conventions**
 - All routes under `/api/v1` (except `/health`)
@@ -134,34 +136,38 @@ A habit app with small-group accountability: you and a few friends do a challeng
 - [x] App: share a habit with a group from the habit form
 - [x] Tried on the emulator
 
-## M5: Reminders
+## M5: Reminders (optional, later)
 
 - [ ] Firebase Cloud Messaging (Android) and APNs (iOS), with device tokens saved on the server
 - [ ] Background job: daily reminder at each user's local time
 - [ ] Push when a friend checks in (optional)
 - [ ] App: notification permission, and reminder time in settings
 
-## M6: Deploy and beta
+## M6: Deploy
 
-- [ ] Dockerfile for the server
-- [ ] Deploy to a small host (Railway, Fly.io or Hetzner) with a managed PostgreSQL database
-- [ ] HTTPS, and production config via environment variables
-- [ ] Logging and basic metrics
-- [ ] iOS: TestFlight. Android: internal testing track
-- [ ] 5–10 friends use it for 2 weeks, then fix what they find
+- [x] What production means: same code, different settings
+- [x] Config and secrets: environment variables; the server refuses to start in production with a weak `JWT_SECRET`
+- [x] Dockerfile: first a simple one, then two stages (build inside Docker, small Alpine runtime, not root)
+- [x] Production rehearsal on the Mac: fail fast, stateless containers, restart after a crash
+- [x] CI with GitHub Actions: all tests and the Docker build on every push
+- [x] Railway: server + managed PostgreSQL, HTTPS domain, health check, guide in [`docs/DEPLOY.md`](docs/DEPLOY.md)
+- [x] App: server chosen at build time (`hayya.apiUrl`, https only); tried on a real phone against Railway
 
-## M7: Launch
+## M7: Showcase
 
-- [ ] `DELETE /me` and a delete-account screen (Apple requires this)
-- [ ] Privacy policy page
-- [ ] If there is Google login, also Sign in with Apple
-- [ ] App icon, screenshots, store descriptions
-- [ ] Submit to the App Store and Google Play
+- [ ] Architecture diagram (app, Railway, server layers)
+- [ ] README: what Hayya is, screenshots, diagram, stack, what I learned, how to run it, CI badge
+- [ ] Screenshots (English and Arabic)
+- [ ] Check the whole Git history for secrets, then make the repo public
+- [ ] Demo video (30–60 seconds)
+- [ ] LinkedIn posts: the deploy journey, the race condition, time zones, N+1, full-stack Kotlin
 
 ---
 
 ## Later (v2 ideas)
 
+- Store launch: `DELETE /me` and a delete-account screen, privacy policy, icon and screenshots, TestFlight and Play testing
+- Logging and basic metrics in production
 - Home-screen widgets: Glance on Android, SwiftUI + WidgetKit on iOS
 - Photo proof check-ins (image upload, storage, CDN)
 - Caching with Redis, and rate limiting
