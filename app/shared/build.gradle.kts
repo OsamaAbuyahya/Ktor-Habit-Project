@@ -100,7 +100,11 @@ val generateApiConfig = tasks.register("generateApiConfig") {
     doLast {
         val value = url.get().trim().trimEnd('/')
         // Only HTTPS for a real server: passwords and tokens must never travel unencrypted.
-        require(value.isEmpty() || value.startsWith("https://")) { "hayya.apiUrl must start with https:// (got: $value)" }
+        // The one exception is http://localhost: a real phone reaching your Mac over USB with `adb reverse`.
+        val isLocal = value.startsWith("http://localhost:") || value == "http://localhost"
+        require(value.isEmpty() || value.startsWith("https://") || isLocal) {
+            "hayya.apiUrl must start with https:// (or be http://localhost for adb reverse), got: $value"
+        }
         val file = outputDir.get().file("os/abuyahya/habit/data/network/ApiConfig.kt").asFile
         file.parentFile.mkdirs()
         file.writeText(

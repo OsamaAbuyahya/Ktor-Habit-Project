@@ -8,7 +8,17 @@ A full-stack Kotlin project: a **Ktor** server on **PostgreSQL**, and a **Compos
 in English and Arabic. I'm a mobile engineer, and I built it to learn backend and system design by shipping something real,
 from the database to the phone.
 
-<!-- Screenshots: added in the next step -->
+<p align="center">
+  <img src="docs/screenshots/1-today.png" width="200" alt="Today: habits with streaks and one-tap check-in">
+  <img src="docs/screenshots/2-groups.png" width="200" alt="Groups: who checked in today">
+  <img src="docs/screenshots/3-group-detail.png" width="200" alt="Group: group streak, this week, members">
+  <img src="docs/screenshots/4-habit-form.png" width="200" alt="Edit habit: icon, color, share with a group">
+</p>
+<p align="center">
+  <img src="docs/screenshots/5-today-ar.png" width="200" alt="Today in Arabic, right to left">
+  <img src="docs/screenshots/6-group-detail-ar.png" width="200" alt="Group in Arabic, right to left">
+  <br><sub>English and Arabic, right to left</sub>
+</p>
 
 ## Features
 
