@@ -1,4 +1,4 @@
-# Hayya · حيّا
+# Hayya · هيا
 
 **Daily habits, done together.** Pick a habit, check in each day, and see which friends showed up today.
 
