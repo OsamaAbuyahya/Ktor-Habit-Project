@@ -1,0 +1,50 @@
+# CI: GitHub runs this on every push and pull request.
+# If anything breaks, you see a red ✗ next to the commit on GitHub, before it reaches Railway.
+name: CI
+
+# When to run.
+on:
+  push:
+  pull_request:
+
+# Two jobs. They run at the same time, each on its own fresh Linux machine.
+jobs:
+  test:
+    name: Build and test
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      # Get the code of this push.
+      - uses: actions/checkout@v4
+
+      # Install Java 21 (the same version as the server image).
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      # Cache Gradle and its downloads between runs, so later runs are much faster.
+      - uses: gradle/actions/setup-gradle@v4
+
+      # Shared rules + server (against a real PostgreSQL: Testcontainers works because Docker is ready on
+      # GitHub's Ubuntu machines) + the app's logic on the JVM. iOS tests need a Mac, so they stay local.
+      # --continue: run all test tasks even if one fails, so you see every problem at once.
+      - name: Test
+        run: ./gradlew :core:jvmTest :server:test :app:shared:testAndroidHostTest --continue
+
+      # If tests failed, keep the HTML reports so you can open them from the GitHub page.
+      - name: Upload test reports
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reports
+          path: '**/build/reports/tests/'
+
+  docker:
+    name: Server image builds
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      # The same Dockerfile Railway will use. If it can't build here, it couldn't build there either.
+      - run: docker build -t hayya-server:ci .
