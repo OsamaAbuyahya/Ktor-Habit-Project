@@ -16,12 +16,25 @@ data class JwtConfig(
     val expiresIn: Duration,
 ) {
     companion object {
-        fun from(config: ApplicationConfig) = JwtConfig(
-            secret = config.property("jwt.secret").getString(),
-            issuer = config.property("jwt.issuer").getString(),
-            audience = config.property("jwt.audience").getString(),
-            expiresIn = Duration.ofDays(config.property("jwt.expiresInDays").getString().toLong()),
-        )
+        /** The secret in application.yaml, for local development only. It's public: it's in the code. */
+        const val DEVELOPMENT_SECRET = "local-dev-secret-do-not-use-in-production"
+        const val MIN_SECRET_LENGTH = 32
+
+        fun from(config: ApplicationConfig): JwtConfig {
+            val jwt = JwtConfig(
+                secret = config.property("jwt.secret").getString(),
+                issuer = config.property("jwt.issuer").getString(),
+                audience = config.property("jwt.audience").getString(),
+                expiresIn = Duration.ofDays(config.property("jwt.expiresInDays").getString().toLong()),
+            )
+            val isProduction = config.propertyOrNull("app.environment")?.getString() == "production"
+            // Fail fast: in production, a known or weak secret must stop the server at startup.
+            // Anyone who knows the secret can sign their own tokens and log in as any user.
+            check(!isProduction || (jwt.secret != DEVELOPMENT_SECRET && jwt.secret.length >= MIN_SECRET_LENGTH)) {
+                "JWT_SECRET must be set to a random value of at least $MIN_SECRET_LENGTH characters in production"
+            }
+            return jwt
+        }
     }
 }
 

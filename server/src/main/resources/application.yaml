@@ -1,4 +1,8 @@
 # Values like "$PORT:8080" read the PORT environment variable and fall back to 8080.
+app:
+  # "production" turns on the safety checks. Railway will set APP_ENV=production; your Mac uses the default.
+  environment: "$APP_ENV:development"
+
 ktor:
   deployment:
     port: "$PORT:8080"
