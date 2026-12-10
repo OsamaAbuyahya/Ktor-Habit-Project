@@ -1,0 +1,11 @@
+# What Docker never receives when building. Smaller and faster, and no local files in the image.
+**/build/
+.gradle/
+.kotlin/
+.idea/
+*.iml
+local.properties
+.DS_Store
+.git/
+app/iosApp/
+docs/
